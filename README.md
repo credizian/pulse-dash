@@ -1,73 +1,101 @@
 # Pulse Dash
 
-An open-source, zero-dependency **rhythm-action platformer** built with HTML5 Canvas2D, 240Hz fixed-timestep physics, and procedural WebAudio — **22 full-length levels**, **8 game modes**, and offline PWA support in a single self-contained `index.html`.
+[![Pulse Dash — 22 Full-Length Rhythm Levels](./assets/preview.png)](https://credizian.github.io/pulse-dash/)
 
-**[▶ Play Live on GitHub Pages](https://credizian.github.io/pulse-dash/)**
+A free, ad-free rhythm-action jumping game you can play right in your browser on desktop, tablet, or phone — no download or account needed.
 
-> *Inspired by Geometry Dash.* Pulse Dash contains **100% original code, procedural vector graphics, synthesized sound effects, and original level layouts** — zero copyrighted assets, zero ads, and zero trackers. Not affiliated with or endorsed by RobTop Games AB.
+**[▶ Play Pulse Dash Live](https://credizian.github.io/pulse-dash/)**
+
+> *Inspired by Geometry Dash.* 100% original code, procedural graphics, synthesized sound effects, and original level layouts — zero ads, zero trackers, and not affiliated with RobTop Games AB.
 
 ---
 
-## Features
+## At a Glance
 
-- **22 Full-Length Levels** (`82s–99s` each, 3 Secret Coins per level, all verified solvable end-to-end at 240Hz)
-- **8 Game Modes:** Cube, Ship, Ball, UFO, Wave, Robot, Spider, and Swingcopter — plus Mini, Dual, Mirror, Gravity flips, Breakable blocks, Slopes, Teleports, and `0.5×`–`4×` speed portals
-- **Training & Accessibility Assists:**
-  - **Jump Training Guide** (`Off` / `Hard` / `All`) — visual jump rings, hold bars, and flight guides (`2,087` cues across all 22 levels)
-  - **Steady Camera** — locks vertical jump bob and disables crash shake
-  - **3-Life Mode** — continue close to where you crashed up to 3 times (repeat-danger rewind)
-  - **Noclip Practice (No-Fail)** — pass through hazards while tracking hit count & 240Hz accuracy `%` (prevents cheesing Normal stars/coins)
-  - **Practice Mode** — checkpoints (`Z`/`X`), slow-motion (`100%` / `85%` / `70%`), auto-checkpoints, and jump-to-`%` warp slider
-  - **Decimal Progress (`%`)** — optional `0.1%` precision display (e.g. `42.7%`)
-  - **Hitbox Viewer** — visualize exact player core and spike/saw hitboxes
-- **Level Editor + Shareable URLs:** Build levels on desktop or mobile (`◀`/`▶` pan buttons), export/import JSON, and click **SHARE** to generate a zero-backend `?level=<encoded>` link
-- **Icon Kit & Customization:** Icons for all 8 modes, 20 colors, glow toggle, and 5 trail styles (all unlocked by default or earnable via progression)
-- **Mobile & PWA Ready:** Portrait/landscape responsive layouts, safe-area inset handling, swipe level carousel, multi-touch hardened controls, iOS Safari `pagehide` save-flush & pinch-zoom lock, and installable offline Service Worker (`manifest.json` + `sw.js`)
-- **Performance Friendly:** Low-Detail Mode & URL flags (`?perf`, `?res=low`, `?ldm=1`) for older laptops and phones
-- **Local Saves + Backup:** Auto-saves in `localStorage` (`pulse_dash_save_v1`) with JSON copy/paste backup and `.json` file download — zero servers required
+- **22 full-length levels** (`82s–99s` each), from **Easy** to **Demon**, with 3 Secret Coins in every level and all 22 unlocked right away.
+- **8 vehicle modes** that switch mid-level: **Cube** (tap to jump), **Ship** (hold to fly), **Ball** (tap to flip gravity), **UFO** (mid-air hops), **Wave** (diagonal zigzag), **Robot** (hold for higher jumps), **Spider** (instant floor/ceiling teleport), and **Swing** (toggle vertical thrust).
+- **Built-in learning assists** so beginners and kids can beat tough sections without getting frustrated.
+- **Icon Kit & Level Editor** with 8-mode icon customization, 20 colors, glow & trails, and 1-click shareable level links.
+- **Works offline & saves automatically** in your browser — on phones you can even add it to your home screen like an app.
+
+---
+
+## 4 Ways to Play Any Level
+
+Pick your mode right on the Level Select card (or switch anytime from Pause):
+
+| Mode | How It Works |
+| --- | --- |
+| **Normal** | Classic 1-hit run. Earn **Stars**, **Mana Orbs**, and **Secret Coins**. |
+| **♥ 3 Lives** | Start with 3 hearts — crash and continue just before the danger spot (still earns Stars & Coins!). |
+| **♦ Practice** | Drop checkpoints (`Z` / `X`), slow down speed (`100%` / `85%` / `70%`), and jump to any `%` to master tricky parts. |
+| **▶ Demo** | Hands-free auto-play that runs `0% → 100%` so you can watch the path first. |
+
+---
+
+## Helpful Assists (Toggle Anytime in Pause or Settings)
+
+- **Jump Training Guide (`T`)** — Choose `Off`, `Hard`, or `All` to show shrinking jump rings, hold bars, and flight paths on screen (`2,087` cues across the 22 levels).
+- **Steady Camera (`C`)** — Locks vertical camera bounce during jumps and turns off crash shake for a calmer screen.
+- **Noclip (No-Fail)** — Pass right through spikes and obstacles while tracking your hit count and accuracy `%` (won't award Normal Stars or Coins so legit runs stay fair).
+- **Slow-Motion & Warp Slider** — Practice tough parts at `85%` or `70%` speed and jump straight to any percentage.
+- **Decimal `%` & Hitboxes** — Turn on `0.1%` progress precision (e.g., `42.7%`) and outline exact player/spike hitboxes.
+- **Low-Detail Mode** — Cuts glow, particles, and pixel density so it runs smoothly on older laptops and phones.
 
 ---
 
 ## Controls
 
-| Key / Action | Effect |
-| --- | --- |
-| `Space` / `↑` / `W` / Tap | Jump, Fly, Flip, Wave, Dash |
-| `←` / `→` | Browse 22 Levels / Pan Editor |
-| `1`–`4` | Pick Play Mode on Level Select |
-| `Enter` | Start Selected Level |
-| `P` / `Esc` | Pause / Resume / Close Modal |
-| `T` | Cycle Jump Guide (`Off` / `Hard` / `All`) |
-| `C` | Toggle Steady Camera |
-| `R` | Instant Restart |
-| `Z` / `↓` | Set Practice Checkpoint |
-| `X` / `Backspace` | Remove Last Checkpoint |
-| `M` | Mute / Unmute SFX |
+| Action | Desktop | Phone / Tablet |
+| --- | --- | --- |
+| Jump / Fly / Flip / Wave / Dash | `Space` / `↑` / `W` / Click | Tap anywhere (or **JUMP** button) |
+| Browse levels | `←` / `→` | Swipe card left/right or tap dots |
+| Pick Play Mode (Level Select) | `1`–`4`, then `Enter` | Tap mode button, then **PLAY** |
+| Pause / Resume / Close | `P` / `Esc` | Tap **⏸** button |
+| Cycle Jump Guide (`Off / Hard / All`) | `T` | Pause or Settings |
+| Toggle Steady Camera | `C` | Pause or Settings |
+| Instant Restart | `R` | Pause menu |
+| Place / Remove Practice Checkpoint | `Z` (or `↓`) / `X` (or `Backspace`) | **SET** / **DEL** buttons |
+| Mute / Unmute Sound Effects | `M` | Pause or Settings |
 
 ---
 
-## URL Parameters
+## Create & Share Custom Levels
+
+1. Click **CREATE** on the Main Menu and tap or drag to place blocks, spikes, saws, pads, orbs, portals, and coins (use `◀` / `▶` on phones or `A` / `D` on keyboard to pan).
+2. Click **TEST** to play your creation, **SAVE** to keep it locally, or **JSON** to export/import it.
+3. Click **SHARE** to copy a `?level=...` link — anyone who opens that link jumps straight into your custom level with no account or server required.
+
+---
+
+## Where Progress Is Saved
+
+All level progress, Secret Coins, Stars, Icon Kit colors, settings, and custom levels save automatically in your browser's **`localStorage`** (`pulse_dash_save_v1`). Nothing is sent to a server.
+
+To back up your progress or move it to another device, open **Settings → Save Data** and click **Backup / Restore JSON** or **Download `.json`** (`pulse-dash-save.json`).
+
+---
+
+## For Developers & Contributors
+
+### URL Parameters
 
 | Parameter | Description |
 | --- | --- |
-| `?perf` | Show live FPS, frame time (`ms`), and render DPR scale |
+| `?perf` | Show live FPS, frame time (`ms`), and DPR scale during gameplay |
 | `?res=low` / `med` / `high` / `0.25..1` | Scale canvas resolution (great for older devices) |
 | `?ldm=1` | Start with Low-Detail Mode enabled (no glow, reduced particles, 1× DPR) |
 | `?level=<encoded>` | Auto-load and launch a shared custom level from the Editor |
 | `?sw=0` | Disable and unregister the offline Service Worker |
 
----
-
-## Fork & Publish Your Own Copy (30 Seconds)
+### Fork & Publish Your Own Copy (30 Seconds)
 
 1. **Fork** this repository on GitHub.
 2. Open **Settings → Pages** in your fork.
 3. Under **Source**, choose **Deploy from a branch**, select `main` and `/ (root)`, then click **Save**.
-4. Your copy goes live at `https://<your-username>.github.io/<repo-name>/` — no bundler or build step required on GitHub Pages.
+4. Your copy goes live at `https://<your-username>.github.io/<repo-name>/` — no build step required on GitHub Pages.
 
----
-
-## Local Development & Verification
+### Local Development & Verification
 
 Requires **Node.js 18+** (zero `npm install` dependencies).
 
@@ -83,11 +111,12 @@ npm run verify
 
 ```text
 ├── index.html          # Built self-contained single-file game (committed for Pages & offline use)
+├── assets/preview.png  # 1200×630 social preview & README hero banner
 ├── manifest.json       # Web App Manifest for installable PWA
 ├── sw.js               # Offline-first Service Worker
 ├── icons/              # SVG & PNG app icons (192x192, 512x512)
 ├── src/
-│   ├── template.html   # HTML shell & UI modals
+│   ├── template.html   # HTML shell, Open Graph tags & UI modals
 │   ├── styles.css      # Responsive desktop & mobile styling
 │   ├── core.js         # Physics constants, 22-level metadata, save store, WebAudio, share codec
 │   ├── physics.js      # 240Hz fixed-timestep engine, 8 modes, 3-life & Noclip mechanics
@@ -99,12 +128,8 @@ npm run verify
 └── .github/            # Issue templates & GitHub Actions CI workflow
 ```
 
----
+### Contributing, Roadmap & License
 
-## Contributing & Roadmap
+Contributions are welcome! See [CONTRIBUTING.md](./CONTRIBUTING.md) for pull request steps and [ROADMAP.md](./ROADMAP.md) for future ideas (240Hz ghost replays, Gamepad API support, custom audio synthesis, and more editor triggers).
 
-Contributions are welcome! See [CONTRIBUTING.md](./CONTRIBUTING.md) for how to submit pull requests and [ROADMAP.md](./ROADMAP.md) for ideas like 240Hz ghost replays, Gamepad API support, custom audio synthesis, and more editor triggers.
-
-## License
-
-[MIT License](./LICENSE) — Copyright © 2026 credizian.
+Licensed under the [MIT License](./LICENSE) — Copyright © 2026 credizian.

@@ -29,7 +29,8 @@ console.log(`Syntax & DOM IDs: 5/5 SYNTAX OK, 0 dead IDs`);
 const extMatches = [...new Set(html.match(/https?:\/\/[^\s"'<>)]+/g) || [])];
 const disallowedUrls = extMatches.filter(u =>
   u !== 'http://www.w3.org/2000/svg' &&
-  !u.startsWith('https://github.com/credizian/pulse-dash')
+  !u.startsWith('https://github.com/credizian/pulse-dash') &&
+  !u.startsWith('https://credizian.github.io/pulse-dash/')
 );
 const badEmbeds = /<script[^>]+src=["']https?:|<link[^>]+rel=["']stylesheet["'][^>]+href=["']https?:|fetch\(["']https?:/i.test(html);
 console.log(`External URLs found: ${extMatches.length}`, extMatches);
