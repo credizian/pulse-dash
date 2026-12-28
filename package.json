@@ -1,0 +1,21 @@
+{
+  "name": "pulse-dash",
+  "version": "1.0.0",
+  "description": "Open-source, zero-dependency rhythm-action platformer with 22 full-length levels, 8 modes, Jump Training Guide, Steady Camera, 3-Life & Noclip modes, Level Editor with shareable links, and offline PWA support.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/credizian/pulse-dash.git"
+  },
+  "homepage": "https://credizian.github.io/pulse-dash/",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check:build": "node scripts/build.mjs --check",
+    "test": "node verify.mjs",
+    "verify": "npm run check:build && npm test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,16 @@
+name: Feature Request
+description: Suggest a new mode, editor trigger, accessibility option, or polish item
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Feature idea
+      placeholder: What would make Pulse Dash better?
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Additional context
+      placeholder: Any examples, mockups, or implementation notes...

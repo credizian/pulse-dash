@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>Pulse Dash — 22 Full-Length Rhythm Levels</title>
+<meta name="theme-color" content="#0b2054" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+<link rel="apple-touch-icon" href="./icons/icon-192.png" />
+<link rel="manifest" href="./manifest.json" />
+<meta name="description" content="Pulse Dash: an open-source, zero-dependency rhythm-action platformer with 22 full-length levels, 8 game modes, Jump Training Guide, Steady Camera, 3-Life &amp; Noclip modes, Level Editor, and offline PWA support." />
+<style>
+/*__STYLE__*/
+</style>
+</head>
+<body class="on-menu">
+
+<canvas id="game-canvas" tabindex="-1" aria-label="Pulse Dash game canvas"></canvas>
+
+<!-- MAIN MENU -->
+<section id="screen-menu" class="screen active" aria-label="Main Menu">
+  <div class="menu-top">
+    <div class="gd-logo-wrap">
+      <svg viewBox="0 0 920 132" style="width:100%;height:auto;display:block" role="img" aria-label="PULSE DASH">
+        <defs>
+          <linearGradient id="gdTitleGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fff46e"/>
+            <stop offset="48%" stop-color="#7fff3b"/>
+            <stop offset="100%" stop-color="#19c411"/>
+          </linearGradient>
+        </defs>
+        <text x="460" y="96" text-anchor="middle" font-family="Impact, 'Arial Black', sans-serif" font-size="96" letter-spacing="6"
+              fill="#000" stroke="#000" stroke-width="20" stroke-linejoin="round" transform="translate(0,7)">PULSE DASH</text>
+        <text x="460" y="96" text-anchor="middle" font-family="Impact, 'Arial Black', sans-serif" font-size="96" letter-spacing="6"
+              fill="url(#gdTitleGrad)" stroke="#000" stroke-width="10" paint-order="stroke" stroke-linejoin="round">PULSE DASH</text>
+      </svg>
+    </div>
+    <div class="menu-subtitle">ALL 22 FULL-LENGTH LEVELS &bull; 8 GAME MODES</div>
+  </div>
+
+  <div class="menu-center">
+    <button id="btn-open-garage" class="gd-btn gd-btn-gold menu-side-btn interactive" type="button" title="Icon Kit (Customize)">
+      <svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="18" height="18" rx="3" stroke="#000" stroke-width="1.6"/><rect x="7" y="8" width="3.5" height="3.5" fill="#000"/><rect x="13.5" y="8" width="3.5" height="3.5" fill="#000"/><rect x="7" y="14.5" width="10" height="2.6" fill="#000"/></svg>
+      <span>ICONS</span>
+    </button>
+
+    <div class="play-col">
+      <button id="btn-open-levels" class="play-orb interactive" type="button" aria-label="Play — Level Select">
+        <svg viewBox="0 0 24 24" fill="#ffe74a" stroke="#000" stroke-width="2" stroke-linejoin="round">
+          <polygon points="5,3 21,12 5,21"/>
+        </svg>
+      </button>
+      <span class="play-subpill">22 LEVELS</span>
+    </div>
+
+    <button id="btn-open-editor" class="gd-btn gd-btn-cyan menu-side-btn interactive" type="button" title="Level Editor">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+      <span>CREATE</span>
+    </button>
+  </div>
+
+  <div class="menu-bottom">
+    <div class="menu-bottom-row">
+      <button id="btn-open-stats" class="gd-btn gd-btn-blue gd-btn-sm interactive" type="button">STATS &amp; BADGES</button>
+      <button id="btn-open-options" class="gd-btn gd-btn-dark gd-btn-sm interactive" type="button">&#9881; SETTINGS</button>
+      <button id="btn-open-help" class="gd-btn gd-btn-dark gd-btn-sm interactive" type="button">&#9000; CONTROLS</button>
+    </div>
+    <div class="menu-hint">Press SPACE or ENTER to Play &bull; Click flying icons to pop them!</div>
+  </div>
+</section>
+
+<!-- LEVEL SELECT -->
+<section id="screen-select" class="screen" aria-label="Level Select">
+  <div class="select-header interactive">
+    <button id="btn-select-back" class="gd-btn gd-btn-blue gd-btn-sm" type="button">&larr; MENU</button>
+    <button id="btn-select-stats" class="select-stats select-stats-btn" type="button" title="View Stats &amp; Achievements">
+      <span class="stat-chip" title="Total Stars">&#11088; <span id="sel-total-stars">0</span></span>
+      <span class="stat-chip" title="Secret Coins">&#129689; <span id="sel-total-coins">0/66</span></span>
+      <span class="stat-chip" title="Completed Levels">&#10004; <span id="sel-total-done">0/22</span></span>
+    </button>
+    <div class="select-header-right">
+      <button id="btn-select-garage" class="gd-btn gd-btn-gold gd-btn-sm" type="button">ICONS</button>
+      <button id="btn-select-options" class="gd-btn gd-btn-dark gd-btn-sm" type="button">&#9881; SETTINGS</button>
+    </div>
+  </div>
+
+  <div class="carousel-area interactive">
+    <button id="btn-prev-level" class="carousel-arrow" type="button" aria-label="Previous Level">&lsaquo;</button>
+
+    <div id="level-card" class="level-card">
+      <div class="level-card-top">
+        <div id="card-diff-face" class="diff-face-box"></div>
+        <div class="level-title-block">
+          <div class="level-num-row">
+            <span id="card-index" class="level-index-badge">1 / 22</span>
+            <span id="card-diff-label" class="level-diff-label">EASY</span>
+            <span id="card-stars" class="level-star-badge">&#11088; 1</span>
+          </div>
+          <h1 id="card-name" class="level-name">Neon Genesis</h1>
+          <p id="card-tagline" class="level-tagline">Classic cube &amp; ship introduction</p>
+        </div>
+      </div>
+
+      <div class="level-meta-row">
+        <div id="card-modes" class="mode-pills"></div>
+        <div id="card-coins" class="level-coins"></div>
+      </div>
+
+      <div class="progress-grid">
+        <div class="prog-row">
+          <span>NORMAL</span>
+          <div class="prog-track"><div id="card-prog-normal" class="prog-fill-normal" style="width:0%"></div></div>
+          <span id="card-pct-normal">0%</span>
+        </div>
+        <div class="prog-row">
+          <span>PRACTICE</span>
+          <div class="prog-track"><div id="card-prog-practice" class="prog-fill-practice" style="width:0%"></div></div>
+          <span id="card-pct-practice">0%</span>
+        </div>
+      </div>
+
+      <div id="card-lock-note" class="lock-overlay-note" style="display:none"></div>
+
+      <div class="setup-panel">
+        <div class="setup-panel-label">
+          <span>Play Mode</span>
+          <span style="opacity:0.75">Keys 1&ndash;4</span>
+        </div>
+        <div id="sel-mode-seg" class="seg-group seg-full" role="group" aria-label="Play Mode">
+          <button class="seg-btn mode-normal active" data-play-mode="normal" type="button">NORMAL</button>
+          <button class="seg-btn mode-threeLife" data-play-mode="threeLife" type="button">&#9829; 3 LIVES</button>
+          <button class="seg-btn mode-practice" data-play-mode="practice" type="button">&#9830; PRACTICE</button>
+          <button class="seg-btn mode-demo" data-play-mode="demo" type="button">&#9654; DEMO</button>
+        </div>
+        <div id="sel-mode-desc" class="mode-desc">Classic 1-hit run &mdash; earn Stars &amp; Secret Coins.</div>
+
+        <div class="quick-assists-row">
+          <div class="qa-item">
+            <span>Jump Guide</span>
+            <div class="seg-group" role="group" aria-label="Jump Guide">
+              <button class="seg-btn seg-sm active" data-guide="off" type="button">Off</button>
+              <button class="seg-btn seg-sm" data-guide="hard" type="button">Hard</button>
+              <button class="seg-btn seg-sm" data-guide="all" type="button">All</button>
+            </div>
+          </div>
+          <label class="gd-switch" title="Turn off jump camera bounce &amp; screen shake (C)">
+            <input id="sel-camlock" type="checkbox" />
+            <span class="gd-switch-track"></span>
+            <span class="gd-switch-text">Steady Cam</span>
+          </label>
+          <button id="btn-sel-more-opts" class="gd-btn gd-btn-dark gd-btn-sm" type="button">&#9881; More</button>
+        </div>
+      </div>
+
+      <div class="card-actions">
+        <button id="btn-play-launch" class="gd-btn gd-btn-green gd-btn-play" type="button">&#9654; PLAY LEVEL</button>
+      </div>
+    </div>
+
+    <button id="btn-next-level" class="carousel-arrow" type="button" aria-label="Next Level">&rsaquo;</button>
+  </div>
+
+  <div id="quick-strip" class="quick-strip interactive" aria-label="Jump to level 1 through 22"></div>
+</section>
+
+<!-- IN-GAME HUD -->
+<div id="hud" aria-live="off">
+  <div class="hud-left-badges">
+    <div id="hud-mode-pill" class="hud-pill">CUBE</div>
+    <div id="hud-lives" class="hud-pill lives" style="display:none">&#9829; &#9829; &#9829;</div>
+    <div id="hud-flag-pill" class="hud-pill practice" style="display:none">PRACTICE</div>
+    <div id="hud-noclip-pill" class="hud-pill noclip" style="display:none">NOCLIP &middot; 100.0%</div>
+    <div id="hud-assist-pill" class="hud-pill assist" style="display:none"></div>
+  </div>
+  <div class="hud-top">
+    <div class="hud-bar-track">
+      <div id="hud-bar-fill" class="hud-bar-fill"></div>
+      <div id="hud-pb-marker" class="hud-pb-marker"></div>
+    </div>
+    <div id="hud-pct" class="hud-pct">0%</div>
+  </div>
+  <button id="btn-hud-pause" class="hud-pause-btn" type="button" aria-label="Pause (Esc or P)">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="#fff"><rect x="6" y="4" width="4.5" height="16" rx="1.2"/><rect x="13.5" y="4" width="4.5" height="16" rx="1.2"/></svg>
+  </button>
+  <div id="hud-train-prompt" class="hud-train-prompt">JUMP!</div>
+  <div id="hud-practice-controls" class="hud-practice-controls">
+    <button id="btn-cp-add" class="gd-btn gd-btn-green gd-btn-sm" type="button">&#9830; SET [Z]</button>
+    <button id="btn-cp-del" class="gd-btn gd-btn-red gd-btn-sm" type="button">&#10006; DEL [X]</button>
+    <span id="hud-cp-count" class="hud-pill practice">0 CP</span>
+  </div>
+  <button id="btn-touch-jump" class="hud-touch-jump" type="button">JUMP</button>
+</div>
+<div id="hud-perf" class="hud-perf" aria-hidden="true"></div>
+<div id="hud-toast" class="hud-toast">NEW BEST!</div>
+
+<!-- LEVEL EDITOR -->
+<section id="screen-editor" class="screen" aria-label="Level Editor">
+  <div class="editor-topbar">
+    <button id="btn-ed-back" class="gd-btn gd-btn-blue gd-btn-sm" type="button">&larr; MENU</button>
+    <input id="ed-name" type="text" maxlength="28" value="My Custom Level" aria-label="Custom level name" />
+    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+      <button id="btn-ed-pan-left" class="gd-btn gd-btn-dark gd-btn-sm" type="button" aria-label="Pan Left">&#9664;</button>
+      <button id="btn-ed-pan-right" class="gd-btn gd-btn-dark gd-btn-sm" type="button" aria-label="Pan Right">&#9654;</button>
+      <button id="btn-ed-undo" class="gd-btn gd-btn-dark gd-btn-sm" type="button">UNDO</button>
+      <button id="btn-ed-clear" class="gd-btn gd-btn-red gd-btn-sm" type="button">CLEAR</button>
+      <button id="btn-ed-save" class="gd-btn gd-btn-gold gd-btn-sm" type="button">SAVE</button>
+      <button id="btn-ed-load" class="gd-btn gd-btn-blue gd-btn-sm" type="button">LOAD</button>
+      <button id="btn-ed-export" class="gd-btn gd-btn-dark gd-btn-sm" type="button">JSON</button>
+      <button id="btn-ed-share" class="gd-btn gd-btn-cyan gd-btn-sm" type="button">SHARE</button>
+      <button id="btn-ed-test" class="gd-btn gd-btn-green gd-btn-sm" type="button">&#9654; TEST</button>
+    </div>
+  </div>
+  <div class="editor-canvas-wrap">
+    <canvas id="editor-canvas"></canvas>
+  </div>
+  <div class="editor-bottom">
+    <div id="ed-cats" class="tab-bar" style="justify-content:flex-start"></div>
+    <div id="ed-palette" class="palette-row"></div>
+    <div class="editor-hint">
+      <span>Tap / drag: Place &bull; Right-click (or Erase): Delete &bull; &#9664;/&#9654; or A/D: Pan</span>
+      <span id="ed-status">x=0 &bull; 0 objects</span>
+    </div>
+  </div>
+</section>
+
+<!-- PAUSE MODAL -->
+<div id="modal-pause" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+  <div class="modal-card pause-card">
+    <div class="modal-header">
+      <h2 id="pause-title" class="modal-title">PAUSED</h2>
+      <span id="pause-level-name" style="font-weight:800;color:#fff;font-size:15px"></span>
+    </div>
+    <div class="pause-prog-box">
+      <div style="display:flex;justify-content:space-between;font-weight:800;font-size:13px">
+        <span id="pause-attempt-lbl">Attempt 1</span>
+        <span id="pause-pct-lbl">0%</span>
+      </div>
+      <div class="prog-track"><div id="pause-prog-fill" class="prog-fill-normal" style="width:0%"></div></div>
+      <div id="pause-practice-tools" style="display:none;flex-direction:column;gap:8px;border-top:1.5px solid rgba(46,230,255,0.28);padding-top:8px;margin-top:2px">
+        <div class="slowmo-row">
+          <span>Practice Speed:</span>
+          <div class="seg-group" role="group" aria-label="Practice Speed">
+            <button class="seg-btn seg-sm active" data-slow="1" type="button">100%</button>
+            <button class="seg-btn seg-sm" data-slow="0.85" type="button">85%</button>
+            <button class="seg-btn seg-sm" data-slow="0.7" type="button">70%</button>
+          </div>
+        </div>
+        <div class="jump-slider-row">
+          <span>Jump to:</span>
+          <input id="pause-jump-slider" type="range" min="0" max="98" value="0" />
+          <span id="pause-jump-val">0%</span>
+          <button id="btn-pause-warp" class="gd-btn gd-btn-cyan gd-btn-sm" type="button">GO</button>
+        </div>
+      </div>
+    </div>
+    <div class="pause-grid">
+      <button id="btn-pause-resume" class="gd-btn gd-btn-green" type="button">&#9654; RESUME</button>
+      <button id="btn-pause-restart" class="gd-btn gd-btn-gold" type="button">&#8635; RESTART</button>
+      <button id="btn-pause-exit" class="gd-btn gd-btn-red" type="button">LEVELS</button>
+    </div>
+    <button id="btn-pause-editor" class="gd-btn gd-btn-blue gd-btn-sm" type="button" style="display:none;align-self:center">BACK TO EDITOR</button>
+
+    <div class="pause-section">
+      <div class="pause-section-lbl">Play Mode</div>
+      <div id="pause-mode-seg" class="seg-group seg-full" role="group" aria-label="Switch Play Mode">
+        <button class="seg-btn mode-normal" data-pause-mode="normal" type="button">NORMAL</button>
+        <button class="seg-btn mode-threeLife" data-pause-mode="threeLife" type="button">&#9829; 3 LIVES</button>
+        <button class="seg-btn mode-practice" data-pause-mode="practice" type="button">&#9830; PRACTICE</button>
+        <button class="seg-btn mode-demo" data-pause-mode="demo" type="button">&#9654; DEMO</button>
+      </div>
+    </div>
+
+    <div class="pause-section">
+      <div class="pause-section-lbl">Quick Assists</div>
+      <div class="settings-list">
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="setting-title">Jump Guide</span>
+            <span class="setting-desc">Visual jump rings &amp; paths (hotkey: T)</span>
+          </div>
+          <div class="seg-group" role="group" aria-label="Jump Guide">
+            <button class="seg-btn seg-sm active" data-guide="off" type="button">Off</button>
+            <button class="seg-btn seg-sm" data-guide="hard" type="button">Hard</button>
+            <button class="seg-btn seg-sm" data-guide="all" type="button">All</button>
+          </div>
+        </div>
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="setting-title">Steady Camera</span>
+            <span class="setting-desc">Lock jump bounce &amp; shake (hotkey: C)</span>
+          </div>
+          <label class="gd-switch" aria-label="Steady Camera">
+            <input id="p-opt-camlock" type="checkbox" />
+            <span class="gd-switch-track"></span>
+          </label>
+        </div>
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="setting-title">Noclip (No-Fail)</span>
+            <span class="setting-desc">Pass through hazards &amp; track accuracy %</span>
+          </div>
+          <label class="gd-switch" aria-label="Noclip Practice">
+            <input id="p-opt-noclip" type="checkbox" />
+            <span class="gd-switch-track"></span>
+          </label>
+        </div>
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="setting-title">Sound Effects</span>
+            <span class="setting-desc">Jump, orb, coin &amp; crash SFX (hotkey: M)</span>
+          </div>
+          <label class="gd-switch" aria-label="Sound Effects">
+            <input id="p-opt-sfx" type="checkbox" />
+            <span class="gd-switch-track"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:center">
+      <button id="btn-pause-settings" class="gd-btn gd-btn-dark gd-btn-sm" type="button">&#9881; ALL SETTINGS &amp; CONTROLS</button>
+    </div>
+  </div>
+</div>
+
+<!-- VICTORY MODAL -->
+<div id="modal-victory" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="victory-title">
+  <div class="modal-card victory-card">
+    <div id="victory-title" class="victory-banner">LEVEL COMPLETE!</div>
+    <div id="victory-level-name" style="font-family:var(--font-display);font-size:22px;color:var(--gd-gold);text-shadow:0 2px 0 #000"></div>
+    <div id="victory-coins" style="display:flex;justify-content:center;gap:14px;padding:6px 0"></div>
+    <div class="victory-stats">
+      <div class="v-stat"><div id="v-attempts" class="v-stat-val">1</div><div class="v-stat-lbl">Attempts</div></div>
+      <div class="v-stat"><div id="v-jumps" class="v-stat-val">0</div><div class="v-stat-lbl">Jumps</div></div>
+      <div class="v-stat"><div id="v-time" class="v-stat-val">0s</div><div class="v-stat-lbl">Time</div></div>
+    </div>
+    <div id="victory-rewards" style="font-family:var(--font-display);font-size:17px;color:#fff;text-shadow:0 2px 0 #000"></div>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:4px">
+      <button id="btn-vic-replay" class="gd-btn gd-btn-gold" type="button">REPLAY</button>
+      <button id="btn-vic-next" class="gd-btn gd-btn-green" type="button">NEXT LEVEL &rarr;</button>
+      <button id="btn-vic-select" class="gd-btn gd-btn-blue" type="button">LEVELS</button>
+    </div>
+  </div>
+</div>
+
+<!-- ICON KIT MODAL -->
+<div id="modal-garage" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="garage-title">
+  <div class="modal-card garage-card">
+    <div class="modal-header">
+      <h2 id="garage-title" class="modal-title">ICON KIT</h2>
+      <button class="close-btn" data-close="modal-garage" type="button">&times;</button>
+    </div>
+    <div class="garage-preview">
+      <canvas id="garage-canvas" width="560" height="112"></canvas>
+    </div>
+    <div id="garage-tabs" class="tab-bar"></div>
+    <div id="garage-icons" class="icon-grid"></div>
+    <div class="swatch-section">
+      <div class="swatch-label">Primary Color</div>
+      <div id="garage-c1" class="swatch-row"></div>
+    </div>
+    <div class="swatch-section">
+      <div class="swatch-label">Secondary Color</div>
+      <div id="garage-c2" class="swatch-row"></div>
+    </div>
+    <div class="garage-extras">
+      <label class="gd-switch">
+        <input id="g-opt-glow" type="checkbox" />
+        <span class="gd-switch-track"></span>
+        <span class="gd-switch-text">Glow Outline</span>
+      </label>
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+        <span class="swatch-label">Trail:</span>
+        <div id="garage-trails" class="tab-bar"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- UNIFIED SETTINGS & HELP MODAL -->
+<div id="modal-options" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="options-title">
+  <div class="modal-card" style="width:min(650px,95vw)">
+    <div class="modal-header">
+      <h2 id="options-title" class="modal-title">SETTINGS &amp; HELP</h2>
+      <button class="close-btn" data-close="modal-options" type="button">&times;</button>
+    </div>
+    <div id="settings-tabs" class="tab-bar" role="tablist">
+      <button class="tab-btn active" data-stab="assists" type="button" role="tab">ASSISTS</button>
+      <button class="tab-btn" data-stab="game" type="button" role="tab">GAME &amp; AUDIO</button>
+      <button class="tab-btn" data-stab="controls" type="button" role="tab">CONTROLS</button>
+      <button class="tab-btn" data-stab="save" type="button" role="tab">SAVE DATA</button>
+    </div>
+
+    <!-- Tab: Assists -->
+    <div id="stab-assists" class="settings-tab-panel active">
+      <div class="settings-list">
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="setting-title">Jump Training Guide</span>
+            <span class="setting-desc">Shows shrinking jump rings, hold bars, and flight paths on screen (hotkey: T).</span>
+          </div>
+          <div class="seg-group" role="group" aria-label="Jump Training Guide">
+            <button class="seg-btn seg-sm active" data-guide="off" type="button">Off</button>
+            <button class="seg-btn seg-sm" data-guide="hard" type="button">Hard</button>
+            <button class="seg-btn seg-sm" data-guide="all" type="button">All</button>
+          </div>
+        </div>
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="setting-title">Steady Camera (No Jump Bob)</span>
+            <span class="setting-desc">Locks vertical camera height during jumps and turns off crash shake (hotkey: C).</span>
+          </div>
+          <label class="gd-switch" aria-label="Steady Camera">
+            <input id="opt-camlock" type="checkbox" />
+            <span class="gd-switch-track"></span>
+          </label>
+        </div>
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="setting-title">Practice Speed</span>
+            <span class="setting-desc">Slow down gameplay in Practice Mode to learn tricky timing.</span>
+          </div>
+          <div class="seg-group" role="group" aria-label="Practice Speed">
+            <button class="seg-btn seg-sm active" data-slow="1" type="button">100%</button>
+            <button class="seg-btn seg-sm" data-slow="0.85" type="button">85%</button>
+            <button class="seg-btn seg-sm" data-slow="0.7" type="button">70%</button>
+          </div>
+        </div>
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="setting-title">Practice Auto-Checkpoints</span>
+            <span class="setting-desc">Automatically saves green checkpoints every few seconds while practicing.</span>
+          </div>
+          <label class="gd-switch" aria-label="Practice Auto-Checkpoints">
+            <input id="opt-autocp" type="checkbox" />
+            <span class="gd-switch-track"></span>
+          </label>
+        </div>
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="setting-title">Tutorial Hints</span>
+            <span class="setting-desc">Displays short on-screen labels when new game modes appear.</span>
+          </div>
+          <label class="gd-switch" aria-label="Tutorial Hints">
+            <input id="opt-hints" type="checkbox" />
+            <span class="gd-switch-track"></span>
+          </label>
+        </div>
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="setting-title">Noclip Practice (No-Fail)</span>
+            <span class="setting-desc">Pass through spikes &amp; obstacles while tracking hit count and accuracy %.</span>
+          </div>
+          <label class="gd-switch" aria-label="Noclip Practice">
+            <input id="opt-noclip" type="checkbox" />
+            <span class="gd-switch-track"></span>
+          </label>
+        </div>
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="setting-title">Show Hitboxes</span>
+            <span class="setting-desc">Outlines exact player and spike/saw collision boxes.</span>
+          </div>
+          <label class="gd-switch" aria-label="Show Hitboxes">
+            <input id="opt-hitbox" type="checkbox" />
+            <span class="gd-switch-track"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab: Game & Audio -->
+    <div id="stab-game" class="settings-tab-panel">
+      <div class="settings-list">
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="setting-title">Sound Effects</span>
+            <span class="setting-desc">Jump, orb, pad, portal, coin, and crash sound effects (hotkey: M).</span>
+          </div>
+          <label class="gd-switch" aria-label="Sound Effects">
+            <input id="opt-sfx" type="checkbox" />
+            <span class="gd-switch-track"></span>
+          </label>
+        </div>
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="setting-title">Optional Synth Beat</span>
+            <span class="setting-desc">Subtle synthesized BPM rhythm pulse (off by default).</span>
+          </div>
+          <label class="gd-switch" aria-label="Optional Synth Beat">
+            <input id="opt-beat" type="checkbox" />
+            <span class="gd-switch-track"></span>
+          </label>
+        </div>
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="setting-title">Auto-Retry on Crash</span>
+            <span class="setting-desc">Restart automatically right after crashing.</span>
+          </div>
+          <label class="gd-switch" aria-label="Auto-Retry on Crash">
+            <input id="opt-retry" type="checkbox" />
+            <span class="gd-switch-track"></span>
+          </label>
+        </div>
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="setting-title">Fast Respawn</span>
+            <span class="setting-desc">Shorter pause after crashing (0.4s instead of 0.8s).</span>
+          </div>
+          <label class="gd-switch" aria-label="Fast Respawn">
+            <input id="opt-fast" type="checkbox" />
+            <span class="gd-switch-track"></span>
+          </label>
+        </div>
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="setting-title">Decimal Progress (%)</span>
+            <span class="setting-desc">Show 0.1% precision (e.g. 42.7%) during runs.</span>
+          </div>
+          <label class="gd-switch" aria-label="Decimal Progress">
+            <input id="opt-decpct" type="checkbox" />
+            <span class="gd-switch-track"></span>
+          </label>
+        </div>
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="setting-title">Low-Detail Mode</span>
+            <span class="setting-desc">Reduces glow, particles, and pixel ratio for older laptops &amp; phones.</span>
+          </div>
+          <label class="gd-switch" aria-label="Low-Detail Mode">
+            <input id="opt-lowdetail" type="checkbox" />
+            <span class="gd-switch-track"></span>
+          </label>
+        </div>
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="setting-title">Performance Overlay (FPS)</span>
+            <span class="setting-desc">Show live FPS, frame time, and resolution scale (or use ?perf).</span>
+          </div>
+          <label class="gd-switch" aria-label="Performance Overlay">
+            <input id="opt-perf" type="checkbox" />
+            <span class="gd-switch-track"></span>
+          </label>
+        </div>
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="setting-title">Unlock All 22 Levels</span>
+            <span class="setting-desc">Keep all 22 main levels and Icon Kit styles unlocked.</span>
+          </div>
+          <label class="gd-switch" aria-label="Unlock All 22 Levels">
+            <input id="opt-unlockall" type="checkbox" />
+            <span class="gd-switch-track"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab: Controls -->
+    <div id="stab-controls" class="settings-tab-panel">
+      <div class="ctrl-list">
+        <div class="ctrl-row"><span class="kbd">SPACE / &uarr; / W</span><span>Jump, Fly, Flip, Wave, Dash</span></div>
+        <div class="ctrl-row"><span class="kbd">&larr; / &rarr;</span><span>Browse 22 Levels / Pan Editor</span></div>
+        <div class="ctrl-row"><span class="kbd">1&ndash;4</span><span>Pick Play Mode (Level Select)</span></div>
+        <div class="ctrl-row"><span class="kbd">ENTER</span><span>Start Selected Level</span></div>
+        <div class="ctrl-row"><span class="kbd">P / ESC</span><span>Pause / Resume / Close</span></div>
+        <div class="ctrl-row"><span class="kbd">T</span><span>Cycle Jump Guide (Off / Hard / All)</span></div>
+        <div class="ctrl-row"><span class="kbd">C</span><span>Toggle Steady Camera</span></div>
+        <div class="ctrl-row"><span class="kbd">R</span><span>Instant Level Restart</span></div>
+        <div class="ctrl-row"><span class="kbd">Z / &darr;</span><span>Place Practice Checkpoint</span></div>
+        <div class="ctrl-row"><span class="kbd">X / BKSP</span><span>Remove Last Checkpoint</span></div>
+        <div class="ctrl-row"><span class="kbd">M</span><span>Mute / Unmute Sound</span></div>
+      </div>
+      <div style="font-size:13px;color:var(--gd-muted);line-height:1.5;background:rgba(0,0,0,0.35);padding:10px 14px;border-radius:12px">
+        <strong style="color:#fff">8 Game Modes:</strong>
+        <strong>Cube</strong> (tap to jump) &bull;
+        <strong>Ship</strong> (hold to fly up) &bull;
+        <strong>Ball</strong> (tap to flip gravity) &bull;
+        <strong>UFO</strong> (tap for mid-air hops) &bull;
+        <strong>Wave</strong> (hold for diagonal up) &bull;
+        <strong>Robot</strong> (hold for higher jumps) &bull;
+        <strong>Spider</strong> (instant floor/ceiling teleport) &bull;
+        <strong>Swing</strong> (tap to toggle vertical thrust).
+      </div>
+    </div>
+
+    <!-- Tab: Save Data -->
+    <div id="stab-save" class="settings-tab-panel">
+      <div class="save-summary-bar">
+        All progress, stars, secret coins, Icon Kit colors, settings, and custom levels save automatically in your browser's <strong>localStorage</strong> (<code>pulse_dash_save_v1</code>) &mdash; <strong>no server or hosting required</strong>.
+        <div id="save-tab-summary" style="margin-top:6px;font-weight:800;color:#fff"></div>
+      </div>
+      <div class="save-actions-row">
+        <button id="btn-save-backup" class="gd-btn gd-btn-blue gd-btn-sm" type="button">BACKUP / RESTORE JSON</button>
+        <button id="btn-save-download" class="gd-btn gd-btn-cyan gd-btn-sm" type="button">DOWNLOAD .JSON</button>
+      </div>
+      <div class="danger-zone">
+        <span style="font-size:12px;color:#ffb4bc;font-weight:700">Danger zone: clears all local stars, coins, and badges.</span>
+        <button id="btn-reset-save" class="gd-btn gd-btn-red gd-btn-sm" type="button">RESET ALL PROGRESS</button>
+      </div>
+    </div>
+
+    <div class="settings-footer">
+      <span>Open-source (MIT) &bull; Inspired by Geometry Dash &bull; 100% original code &amp; procedural assets</span>
+      <div class="settings-footer-links">
+        <a id="btn-report-bug" class="gd-btn gd-btn-dark gd-btn-sm" href="https://github.com/credizian/pulse-dash/issues/new" target="_blank" rel="noopener noreferrer">&#128030; REPORT A BUG</a>
+        <a class="gd-btn gd-btn-dark gd-btn-sm" href="https://github.com/credizian/pulse-dash" target="_blank" rel="noopener noreferrer">&#9733; GITHUB</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STATS & ACHIEVEMENTS MODAL -->
+<div id="modal-stats" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="stats-title">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h2 id="stats-title" class="modal-title">STATS &amp; ACHIEVEMENTS</h2>
+      <button class="close-btn" data-close="modal-stats" type="button">&times;</button>
+    </div>
+    <div id="stats-summary" class="victory-stats" style="grid-template-columns:repeat(auto-fit,minmax(120px,1fr))"></div>
+    <div class="swatch-label">Achievements</div>
+    <div id="stats-ach-grid" class="ach-grid"></div>
+  </div>
+</div>
+
+<!-- JSON IMPORT/EXPORT MODAL -->
+<div id="modal-json" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="json-title">
+  <div class="modal-card" style="width:min(560px,94vw)">
+    <div class="modal-header">
+      <h2 id="json-title" class="modal-title">LEVEL JSON</h2>
+      <button class="close-btn" data-close="modal-json" type="button">&times;</button>
+    </div>
+    <textarea id="ed-json-area" rows="9" style="width:100%;background:#061029;color:#bfe6ff;border:2px solid #3558b8;border-radius:12px;padding:10px;font-family:var(--font-mono);font-size:12px;resize:vertical"></textarea>
+    <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap">
+      <button id="btn-json-copy" class="gd-btn gd-btn-gold gd-btn-sm" type="button">COPY</button>
+      <button id="btn-json-import" class="gd-btn gd-btn-green gd-btn-sm" type="button">IMPORT</button>
+    </div>
+  </div>
+</div>
+
+<script id="gd-core">
+/*__SCRIPT_CORE__*/
+</script>
+<script id="gd-physics">
+/*__SCRIPT_PHYSICS__*/
+</script>
+<script id="gd-levels">
+/*__SCRIPT_LEVELS__*/
+</script>
+<script id="gd-renderer">
+/*__SCRIPT_RENDERER__*/
+</script>
+<script id="gd-app">
+/*__SCRIPT_APP__*/
+</script>
+</body>
+</html>

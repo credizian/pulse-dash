@@ -1,0 +1,26 @@
+name: Bug Report
+description: Report a gameplay, physics, UI, or mobile issue in Pulse Dash
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      placeholder: Describe what went wrong...
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open level ...
+        2. Enable ...
+        3. Press ...
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics (auto-filled from Settings -> Report a Bug)
+      placeholder: Browser, screen size, level, active settings
