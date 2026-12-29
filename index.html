@@ -1228,18 +1228,34 @@
   /* Pause Modal */
   .pause-card {
     width: min(560px, 94vw);
-    padding: 14px 20px;
-    gap: 10px;
+    padding: 12px 18px;
+    gap: 8px;
     text-align: center;
+  }
+  .pause-card .modal-header {
+    padding-bottom: 7px;
+  }
+  .pause-card .settings-list {
+    gap: 5px;
+  }
+  .pause-card .setting-row {
+    padding: 6px 11px;
+    border-radius: 11px;
+  }
+  .pause-card .setting-title {
+    font-size: 13px;
+  }
+  .pause-card .setting-desc {
+    font-size: 11px;
   }
   .pause-prog-box {
     background: rgba(0,0,0,0.45);
     border: 2px solid rgba(255,255,255,0.18);
     border-radius: 14px;
-    padding: 9px 13px;
+    padding: 8px 12px;
     display: flex;
     flex-direction: column;
-    gap: 7px;
+    gap: 6px;
   }
   .pause-grid {
     display: grid;
@@ -1875,6 +1891,15 @@
               <button class="seg-btn seg-sm" data-guide="all" type="button">All</button>
             </div>
           </div>
+          <div class="qa-item">
+            <span>Speed</span>
+            <div class="seg-group" role="group" aria-label="Game Speed">
+              <button class="seg-btn seg-sm" data-slow="0.5" type="button" title="50% — Kid Mode (Half Speed)">50%</button>
+              <button class="seg-btn seg-sm" data-slow="0.65" type="button" title="65% — Slow">65%</button>
+              <button class="seg-btn seg-sm" data-slow="0.8" type="button" title="80% — Chill">80%</button>
+              <button class="seg-btn seg-sm active" data-slow="1" type="button" title="100% — Full Speed">100%</button>
+            </div>
+          </div>
           <label class="gd-switch" title="Turn off jump camera bounce &amp; screen shake (C)">
             <input id="sel-camlock" type="checkbox" />
             <span class="gd-switch-track"></span>
@@ -1969,14 +1994,6 @@
       </div>
       <div class="prog-track"><div id="pause-prog-fill" class="prog-fill-normal" style="width:0%"></div></div>
       <div id="pause-practice-tools" style="display:none;flex-direction:column;gap:8px;border-top:1.5px solid rgba(46,230,255,0.28);padding-top:8px;margin-top:2px">
-        <div class="slowmo-row">
-          <span>Practice Speed:</span>
-          <div class="seg-group" role="group" aria-label="Practice Speed">
-            <button class="seg-btn seg-sm active" data-slow="1" type="button">100%</button>
-            <button class="seg-btn seg-sm" data-slow="0.85" type="button">85%</button>
-            <button class="seg-btn seg-sm" data-slow="0.7" type="button">70%</button>
-          </div>
-        </div>
         <div class="jump-slider-row">
           <span>Jump to:</span>
           <input id="pause-jump-slider" type="range" min="0" max="98" value="0" />
@@ -2014,6 +2031,18 @@
             <button class="seg-btn seg-sm active" data-guide="off" type="button">Off</button>
             <button class="seg-btn seg-sm" data-guide="hard" type="button">Hard</button>
             <button class="seg-btn seg-sm" data-guide="all" type="button">All</button>
+          </div>
+        </div>
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="setting-title">Game Speed</span>
+            <span class="setting-desc">50% Kid Mode &middot; all modes (hotkey: S)</span>
+          </div>
+          <div class="seg-group" role="group" aria-label="Game Speed">
+            <button class="seg-btn seg-sm" data-slow="0.5" type="button">50%</button>
+            <button class="seg-btn seg-sm" data-slow="0.65" type="button">65%</button>
+            <button class="seg-btn seg-sm" data-slow="0.8" type="button">80%</button>
+            <button class="seg-btn seg-sm active" data-slow="1" type="button">100%</button>
           </div>
         </div>
         <div class="setting-row">
@@ -2149,13 +2178,14 @@
         </div>
         <div class="setting-row">
           <div class="setting-info">
-            <span class="setting-title">Practice Speed</span>
-            <span class="setting-desc">Slow down gameplay in Practice Mode to learn tricky timing.</span>
+            <span class="setting-title">Game Speed (Kid / Slow Mode)</span>
+            <span class="setting-desc">Slow down gameplay in Normal, 3-Lives, Practice, and Demo (50% = Kid Mode; hotkey: S).</span>
           </div>
-          <div class="seg-group" role="group" aria-label="Practice Speed">
+          <div class="seg-group" role="group" aria-label="Game Speed">
+            <button class="seg-btn seg-sm" data-slow="0.5" type="button">50% Kid</button>
+            <button class="seg-btn seg-sm" data-slow="0.65" type="button">65%</button>
+            <button class="seg-btn seg-sm" data-slow="0.8" type="button">80%</button>
             <button class="seg-btn seg-sm active" data-slow="1" type="button">100%</button>
-            <button class="seg-btn seg-sm" data-slow="0.85" type="button">85%</button>
-            <button class="seg-btn seg-sm" data-slow="0.7" type="button">70%</button>
           </div>
         </div>
         <div class="setting-row">
@@ -2296,9 +2326,10 @@
         <div class="ctrl-row"><span class="kbd">ENTER</span><span>Start Selected Level</span></div>
         <div class="ctrl-row"><span class="kbd">P / ESC</span><span>Pause / Resume / Close</span></div>
         <div class="ctrl-row"><span class="kbd">T</span><span>Cycle Jump Guide (Off / Hard / All)</span></div>
+        <div class="ctrl-row"><span class="kbd">S</span><span>Cycle Game Speed (100% / 80% / 65% / 50%)</span></div>
         <div class="ctrl-row"><span class="kbd">C</span><span>Toggle Steady Camera</span></div>
         <div class="ctrl-row"><span class="kbd">R</span><span>Instant Level Restart</span></div>
-        <div class="ctrl-row"><span class="kbd">Z / &darr;</span><span>Place Practice Checkpoint</span></div>
+        <div class="ctrl-row"><span class="kbd">Z</span><span>Place Practice Checkpoint</span></div>
         <div class="ctrl-row"><span class="kbd">X / BKSP</span><span>Remove Last Checkpoint</span></div>
         <div class="ctrl-row"><span class="kbd">M</span><span>Mute / Unmute Sound</span></div>
       </div>
@@ -3092,7 +3123,11 @@
       noclipTotalSteps: 0,
       noclipInHazard: false,
       noclipHitThisStep: false,
-      noclipFlash: 0
+      noclipFlash: 0,
+      cpSpawnTime: 0,
+      cpSpawnX: 0,
+      cpRespawned: false,
+      cpRapidDeaths: 0
     };
 
     function makeStartPlayer() {
@@ -3187,6 +3222,9 @@
       state.status = 'playing';
       if (fromCheckpoint && state.checkpoints.length > 0) {
         applySnapshot(state.checkpoints[state.checkpoints.length - 1]);
+        state.cpSpawnTime = state.levelTime;
+        state.cpSpawnX = state.players[0].x;
+        state.cpRespawned = true;
         return;
       }
       state.players = [makeStartPlayer()];
@@ -3216,16 +3254,60 @@
         state.noclipInHazard = false;
         state.noclipHitThisStep = false;
         state.noclipFlash = 0;
+        state.cpSpawnTime = 0;
+        state.cpSpawnX = 0;
+        state.cpRespawned = false;
+        state.cpRapidDeaths = 0;
       }
       state.autoCheckpointTimer = 0;
       resetColorsToX(0);
     }
 
-    function saveCheckpoint() {
+    function isPositionSafeForCheckpoint(px, py, psize) {
+      const sz = psize || P.NORMAL_SIZE;
+      const near = queryNear(px - 0.5, px + 5.5);
+      for (let i = 0; i < near.length; i++) {
+        const o = near[i];
+        if (!o || o.fake) continue;
+        const t = o.t;
+        if (t === 'breakable' && state.broken.has(o._id)) continue;
+        const pos = o.move ? resolveMovingPos(o, px, state.levelTime) : o;
+        if (t === 'spike' || t === 'spike_down' || t === 'spike_small' || t === 'spike_small_down' || t === 'spike_left' || t === 'spike_right') {
+          if (pos.x >= px - 0.3 && pos.x <= px + 5.0 && pos.y >= py - 0.5 && pos.y <= py + sz + 0.6) {
+            return false;
+          }
+        } else if (t === 'saw') {
+          const r = o.r || 0.7;
+          if (pos.x >= px - r && pos.x <= px + 5.0 + r && pos.y >= py - r - 0.3 && pos.y <= py + sz + r + 0.3) {
+            return false;
+          }
+        } else if (t === 'block' || t === 'slab' || t === 'breakable') {
+          const w = o.w || 1;
+          const h = t === 'slab' ? (o.h || 0.45) : (o.h || 1);
+          const bBot = (t === 'slab' && o.top) ? pos.y + 0.55 : pos.y;
+          const bTop = bBot + h;
+          if (aabbOverlap(px, py, sz, sz, pos.x, bBot, w, h)) return false;
+          if (pos.x > px + 0.05 && pos.x <= px + 4.5 && bBot < py + sz - 0.15 && bTop > py + 0.15) {
+            return false;
+          }
+        }
+      }
+      return true;
+    }
+
+    function saveCheckpoint(opts) {
+      opts = opts || {};
       if (state.status !== 'playing' || !state.players.length) return false;
+      if (opts.safeOnly) {
+        const p0 = state.players[0];
+        if (!(p0.grounded || BOUNDED_MODES[p0.mode])) return false;
+        if (!isPositionSafeForCheckpoint(p0.x, p0.y, p0.size)) return false;
+      }
       const snap = captureSnapshot();
       state.checkpoints.push(snap);
       if (state.checkpoints.length > 60) state.checkpoints.shift();
+      state.cpRapidDeaths = 0;
+      state.cpRespawned = false;
       state.events.push({ type: 'cp', x: snap.x, y: snap.y });
       return true;
     }
@@ -3298,6 +3380,8 @@
     function popCheckpoint() {
       if (state.checkpoints.length > 0) {
         state.checkpoints.pop();
+        state.cpRapidDeaths = 0;
+        state.cpRespawned = false;
         return true;
       }
       return false;
@@ -3338,6 +3422,21 @@
       state.deathX = pl.x + pl.size * 0.5;
       state.deathY = pl.y + pl.size * 0.5;
       state.events.push({ type: 'crash', x: state.deathX, y: state.deathY, pct: state.pct });
+      if (state.practiceMode && state.checkpoints.length > 0 && state.cpRespawned) {
+        const survivedTime = state.levelTime - state.cpSpawnTime;
+        const survivedDist = state.deathX - state.cpSpawnX;
+        if (survivedTime < 0.70 || survivedDist < 5.5) {
+          state.cpRapidDeaths++;
+          if (state.cpRapidDeaths >= 2) {
+            state.checkpoints.pop();
+            state.cpRapidDeaths = 0;
+            state.cpRespawned = false;
+            state.events.push({ type: 'cp_autopop', remaining: state.checkpoints.length });
+          }
+        } else {
+          state.cpRapidDeaths = 0;
+        }
+      }
     }
 
     function doSpiderTeleport(pl, nearObjs) {
@@ -4011,7 +4110,6 @@
         else if (o.t === 'mirror_off') { mirror = 1; state.triggered.add(o._id); }
       }
       const p0 = state.players[0];
-      p0.x = targetX;
       p0.mode = mode;
       p0.vx = P.SPEEDS[speed];
       p0.gravDir = grav;
@@ -4023,18 +4121,28 @@
       state.ceilingY = ceilY;
       state.mirrorTarget = mirror;
       state.mirrorVal = mirror;
-      p0.y = BOUNDED_MODES[mode]
+      const landY = BOUNDED_MODES[mode]
         ? (floorY + ((ceilY || 10) - floorY) * 0.5 - p0.size * 0.5)
         : (grav === 1 ? floorY + 0.5 : (ceilY || 10) - p0.size - 0.5);
-      p0.lastY = p0.y;
-      resetColorsToX(targetX);
+      let safeX = targetX;
+      const minScanX = Math.max(0, targetX - 14);
+      for (let cx = targetX; cx >= minScanX; cx -= 1) {
+        if (isPositionSafeForCheckpoint(cx, landY, p0.size)) {
+          safeX = cx;
+          break;
+        }
+      }
+      p0.x = safeX;
+      p0.y = landY;
+      p0.lastY = landY;
+      resetColorsToX(safeX);
       state.pct = (p0.x / level.endX) * 100;
       saveCheckpoint();
     }
 
     reset(false);
     return {
-      state, step, stepSub, reset, saveCheckpoint, popCheckpoint, continueFromLife, warpToPct, resolveMovingPos, noclipAccuracy, BOUNDED_MODES
+      state, step, stepSub, reset, saveCheckpoint, popCheckpoint, continueFromLife, warpToPct, resolveMovingPos, isPositionSafeForCheckpoint, noclipAccuracy, BOUNDED_MODES
     };
   }
 
@@ -6665,7 +6773,7 @@
   const MODE_INFO = {
     normal:    { desc: 'Classic 1-hit run — earn Stars & Secret Coins.', btnText: '▶ PLAY LEVEL', btnCls: 'gd-btn-green' },
     threeLife: { desc: '3 hearts per run — continue close to where you crashed (still earns Stars & Coins).', btnText: '♥ PLAY · 3 LIVES', btnCls: 'gd-btn-red' },
-    practice:  { desc: 'Drop checkpoints [Z], slow down speed, and jump to any % to learn tough parts.', btnText: '♦ START PRACTICE', btnCls: 'gd-btn-cyan' },
+    practice:  { desc: 'Drop checkpoints [Z] and jump to any % to learn tough parts (auto-escapes trapped checkpoints).', btnText: '♦ START PRACTICE', btnCls: 'gd-btn-cyan' },
     demo:      { desc: 'Hands-free auto-play — watch a full 100% run to see the path.', btnText: '▶ WATCH DEMO', btnCls: 'gd-btn-gold' }
   };
 
@@ -6700,10 +6808,25 @@
 
   function setSlowMo(val) {
     const n = parseFloat(val);
-    Store.data.settings.slowMo = (!isNaN(n) && n > 0.3 && n <= 1.0) ? n : 1.0;
+    Store.data.settings.slowMo = (!isNaN(n) && n >= 0.45 && n <= 1.0) ? n : 1.0;
     Store.save();
     syncOptionCheckboxes();
-    if (screen === 'playing') showToast(`SPEED ${Math.round(Store.data.settings.slowMo * 100)}%`);
+    if (screen === 'playing') {
+      const pct = Math.round(Store.data.settings.slowMo * 100);
+      showToast(pct <= 52 ? 'SPEED: 50% (KID MODE)' : `SPEED: ${pct}%`);
+    }
+  }
+
+  function cycleSlowMo() {
+    const order = [1.0, 0.8, 0.65, 0.5];
+    const cur = parseFloat(Store.data.settings.slowMo || 1);
+    let idx = 0;
+    let bestDiff = 99;
+    order.forEach((v, i) => {
+      const d = Math.abs(v - cur);
+      if (d < bestDiff) { bestDiff = d; idx = i; }
+    });
+    setSlowMo(order[(idx + 1) % order.length]);
   }
 
   function toggleLockCamera() {
@@ -7023,9 +7146,8 @@
     if (st.demoMode) {
       flagKey = 'demo'; flagCls = 'hud-pill demo'; flagTxt = 'DEMO AUTO-PLAY';
     } else if (st.practiceMode) {
-      const spdPct = Math.round((Store.data.settings.slowMo || 1) * 100);
-      flagKey = `p_${spdPct}`; flagCls = 'hud-pill practice';
-      flagTxt = spdPct === 100 ? 'PRACTICE' : `PRACTICE · ${spdPct}% SPD`;
+      flagKey = 'practice'; flagCls = 'hud-pill practice';
+      flagTxt = 'PRACTICE';
     } else if (st.threeLifeMode) {
       flagKey = '3life'; flagCls = 'hud-pill lives'; flagTxt = '3 LIVES';
     }
@@ -7058,6 +7180,11 @@
     }
 
     const assists = [];
+    const curSpd = parseFloat(Store.data.settings.slowMo || 1);
+    if (curSpd < 0.99) {
+      const spdPct = Math.round(curSpd * 100);
+      assists.push(spdPct <= 52 ? '50% KID SPD [S]' : `${spdPct}% SPD [S]`);
+    }
     const tVal = Store.data.settings.trainingLayer || 'off';
     if (tVal !== 'off') assists.push(`GUIDE: ${tVal.toUpperCase()} [T]`);
     if (Store.data.settings.lockCamera) assists.push('STEADY CAM [C]');
@@ -7155,8 +7282,7 @@
     paused = !paused;
     if (paused) {
       recordProgress(false);
-      inputHeld = false;
-      keysDown.clear();
+      clearAllInputs();
       openModal('modal-pause');
     } else {
       closeAllModals();
@@ -7170,8 +7296,7 @@
     paused = false;
     closeAllModals();
     blurActiveControl();
-    inputHeld = false;
-    keysDown.clear();
+    clearAllInputs();
     engine.state.attempt++;
     if (!isCustomTest && !engine.state.demoMode) {
       const saved = Store.getLevel(curLevelMeta.id);
@@ -7212,6 +7337,8 @@
       : isPractice
         ? 'Great warm-up! Try beating it in Normal or 3-Life Mode for Stars!'
         : `⭐ +${curLevelMeta.stars || 0} Stars  ·  ◆ +${curLevelMeta.orbs || 50} Orbs`;
+    const spdPct = Math.round((Store.data.settings.slowMo || 1) * 100);
+    if (spdPct < 100) rew += `  ·  ${spdPct}% Speed`;
     if (achs.length) rew += `  ·  🏆 ${achs[0].name}!`;
     $('victory-rewards').textContent = rew;
     $('btn-vic-next').style.display = (!isCustomTest && selectedIdx < 21) ? 'inline-flex' : 'none';
@@ -7378,10 +7505,23 @@
       btn.classList.toggle('guide-on', isAct && v !== 'off');
     });
 
-    document.querySelectorAll('[data-slow]').forEach(btn => {
+    const slowBtns = document.querySelectorAll('[data-slow]');
+    let matchedSlow = false;
+    slowBtns.forEach(btn => {
       const v = parseFloat(btn.getAttribute('data-slow')) || 1;
-      btn.classList.toggle('active', Math.abs(v - slowVal) < 0.02);
+      const isAct = Math.abs(v - slowVal) < 0.06;
+      if (isAct) matchedSlow = true;
+      btn.classList.toggle('active', isAct);
+      btn.classList.toggle('guide-on', isAct && v < 0.99);
     });
+    if (!matchedSlow) {
+      slowBtns.forEach(btn => {
+        const v = parseFloat(btn.getAttribute('data-slow')) || 1;
+        const isAct = v === 1;
+        btn.classList.toggle('active', isAct);
+        btn.classList.remove('guide-on');
+      });
+    }
 
     const sumEl = $('save-tab-summary');
     if (sumEl) {
@@ -7627,6 +7767,10 @@
       cycleTrainingLayer();
       return;
     }
+    if (code === 'KeyS' && (screen === 'select' || screen === 'playing') && (!anyModalOpen() || getActiveModalId() === 'modal-pause')) {
+      cycleSlowMo();
+      return;
+    }
     if (code === 'KeyC' && (screen === 'select' || screen === 'playing') && (!anyModalOpen() || getActiveModalId() === 'modal-pause')) {
       toggleLockCamera();
       return;
@@ -7691,12 +7835,16 @@
         return;
       }
       if (engine && engine.state.practiceMode && !engine.state.demoMode) {
-        if (code === 'KeyZ' || code === 'ArrowDown' || e.key === 'ArrowDown') {
+        if (code === 'KeyZ') {
           if (engine.saveCheckpoint()) { Audio.play('cp'); updateHud(); }
           return;
         }
         if (code === 'KeyX' || code === 'Backspace') {
-          if (engine.popCheckpoint()) updateHud();
+          if (engine.popCheckpoint()) {
+            showToast('CHECKPOINT REMOVED');
+            updateHud();
+            if (engine.state.status === 'dead') restartRun(false);
+          }
           return;
         }
       }
@@ -7852,7 +8000,11 @@
   $('btn-cp-del').addEventListener('pointerdown', e => e.stopPropagation());
   $('btn-cp-del').addEventListener('click', e => {
     e.stopPropagation();
-    if (engine && engine.popCheckpoint()) updateHud();
+    if (engine && engine.popCheckpoint()) {
+      showToast('CHECKPOINT REMOVED');
+      updateHud();
+      if (engine.state.status === 'dead') restartRun(false);
+    }
   });
   $('btn-touch-jump').addEventListener('pointerdown', e => {
     e.preventDefault();
@@ -8182,7 +8334,8 @@
       let frameHeld = inputHeld;
       if (!paused) {
         if (st.status === 'playing') {
-          const dt = rawDt * (st.practiceMode && !st.demoMode ? (Store.data.settings.slowMo || 1) : 1);
+          const gameSpeed = Store.data.settings.slowMo || 1;
+          const dt = rawDt * gameSpeed;
           if (st.demoMode && demoCtrl) frameHeld = demoCtrl(st);
           engine.step(dt, frameHeld);
 
@@ -8200,6 +8353,10 @@
               else if (ev.type === 'break') Audio.play('break');
               else if (ev.type === 'coin') Audio.play('coin');
               else if (ev.type === 'cp') Audio.play('cp');
+              else if (ev.type === 'cp_autopop') {
+                showToast('BAD CHECKPOINT REMOVED!');
+                updateHud();
+              }
               else if (ev.type === 'crash') {
                 Audio.play('crash');
                 recordProgress(false);
@@ -8215,12 +8372,15 @@
           // Optional BPM Synth Beat
           Audio.tickBeat(st.levelTime, curLevelMeta.bpm || 130, curLevelMeta.id || 1);
 
-          // Auto-checkpoint in Practice mode
+          // Safe auto-checkpoint in Practice mode
           if (st.practiceMode && !st.demoMode && Store.data.settings.autoCheckpoints) {
             st.autoCheckpointTimer += dt;
-            if (st.autoCheckpointTimer >= 3.2 && st.players[0].grounded) {
-              st.autoCheckpointTimer = 0;
-              engine.saveCheckpoint();
+            if (st.autoCheckpointTimer >= 3.2 && (st.players[0].grounded || PH.BOUNDED_MODES[st.players[0].mode])) {
+              if (engine.saveCheckpoint({ safeOnly: true })) {
+                st.autoCheckpointTimer = 0;
+              } else {
+                st.autoCheckpointTimer = 2.95;
+              }
             }
           }
 

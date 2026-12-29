@@ -150,7 +150,11 @@
       noclipTotalSteps: 0,
       noclipInHazard: false,
       noclipHitThisStep: false,
-      noclipFlash: 0
+      noclipFlash: 0,
+      cpSpawnTime: 0,
+      cpSpawnX: 0,
+      cpRespawned: false,
+      cpRapidDeaths: 0
     };
 
     function makeStartPlayer() {
@@ -245,6 +249,9 @@
       state.status = 'playing';
       if (fromCheckpoint && state.checkpoints.length > 0) {
         applySnapshot(state.checkpoints[state.checkpoints.length - 1]);
+        state.cpSpawnTime = state.levelTime;
+        state.cpSpawnX = state.players[0].x;
+        state.cpRespawned = true;
         return;
       }
       state.players = [makeStartPlayer()];
@@ -274,16 +281,60 @@
         state.noclipInHazard = false;
         state.noclipHitThisStep = false;
         state.noclipFlash = 0;
+        state.cpSpawnTime = 0;
+        state.cpSpawnX = 0;
+        state.cpRespawned = false;
+        state.cpRapidDeaths = 0;
       }
       state.autoCheckpointTimer = 0;
       resetColorsToX(0);
     }
 
-    function saveCheckpoint() {
+    function isPositionSafeForCheckpoint(px, py, psize) {
+      const sz = psize || P.NORMAL_SIZE;
+      const near = queryNear(px - 0.5, px + 5.5);
+      for (let i = 0; i < near.length; i++) {
+        const o = near[i];
+        if (!o || o.fake) continue;
+        const t = o.t;
+        if (t === 'breakable' && state.broken.has(o._id)) continue;
+        const pos = o.move ? resolveMovingPos(o, px, state.levelTime) : o;
+        if (t === 'spike' || t === 'spike_down' || t === 'spike_small' || t === 'spike_small_down' || t === 'spike_left' || t === 'spike_right') {
+          if (pos.x >= px - 0.3 && pos.x <= px + 5.0 && pos.y >= py - 0.5 && pos.y <= py + sz + 0.6) {
+            return false;
+          }
+        } else if (t === 'saw') {
+          const r = o.r || 0.7;
+          if (pos.x >= px - r && pos.x <= px + 5.0 + r && pos.y >= py - r - 0.3 && pos.y <= py + sz + r + 0.3) {
+            return false;
+          }
+        } else if (t === 'block' || t === 'slab' || t === 'breakable') {
+          const w = o.w || 1;
+          const h = t === 'slab' ? (o.h || 0.45) : (o.h || 1);
+          const bBot = (t === 'slab' && o.top) ? pos.y + 0.55 : pos.y;
+          const bTop = bBot + h;
+          if (aabbOverlap(px, py, sz, sz, pos.x, bBot, w, h)) return false;
+          if (pos.x > px + 0.05 && pos.x <= px + 4.5 && bBot < py + sz - 0.15 && bTop > py + 0.15) {
+            return false;
+          }
+        }
+      }
+      return true;
+    }
+
+    function saveCheckpoint(opts) {
+      opts = opts || {};
       if (state.status !== 'playing' || !state.players.length) return false;
+      if (opts.safeOnly) {
+        const p0 = state.players[0];
+        if (!(p0.grounded || BOUNDED_MODES[p0.mode])) return false;
+        if (!isPositionSafeForCheckpoint(p0.x, p0.y, p0.size)) return false;
+      }
       const snap = captureSnapshot();
       state.checkpoints.push(snap);
       if (state.checkpoints.length > 60) state.checkpoints.shift();
+      state.cpRapidDeaths = 0;
+      state.cpRespawned = false;
       state.events.push({ type: 'cp', x: snap.x, y: snap.y });
       return true;
     }
@@ -356,6 +407,8 @@
     function popCheckpoint() {
       if (state.checkpoints.length > 0) {
         state.checkpoints.pop();
+        state.cpRapidDeaths = 0;
+        state.cpRespawned = false;
         return true;
       }
       return false;
@@ -396,6 +449,21 @@
       state.deathX = pl.x + pl.size * 0.5;
       state.deathY = pl.y + pl.size * 0.5;
       state.events.push({ type: 'crash', x: state.deathX, y: state.deathY, pct: state.pct });
+      if (state.practiceMode && state.checkpoints.length > 0 && state.cpRespawned) {
+        const survivedTime = state.levelTime - state.cpSpawnTime;
+        const survivedDist = state.deathX - state.cpSpawnX;
+        if (survivedTime < 0.70 || survivedDist < 5.5) {
+          state.cpRapidDeaths++;
+          if (state.cpRapidDeaths >= 2) {
+            state.checkpoints.pop();
+            state.cpRapidDeaths = 0;
+            state.cpRespawned = false;
+            state.events.push({ type: 'cp_autopop', remaining: state.checkpoints.length });
+          }
+        } else {
+          state.cpRapidDeaths = 0;
+        }
+      }
     }
 
     function doSpiderTeleport(pl, nearObjs) {
@@ -1069,7 +1137,6 @@
         else if (o.t === 'mirror_off') { mirror = 1; state.triggered.add(o._id); }
       }
       const p0 = state.players[0];
-      p0.x = targetX;
       p0.mode = mode;
       p0.vx = P.SPEEDS[speed];
       p0.gravDir = grav;
@@ -1081,18 +1148,28 @@
       state.ceilingY = ceilY;
       state.mirrorTarget = mirror;
       state.mirrorVal = mirror;
-      p0.y = BOUNDED_MODES[mode]
+      const landY = BOUNDED_MODES[mode]
         ? (floorY + ((ceilY || 10) - floorY) * 0.5 - p0.size * 0.5)
         : (grav === 1 ? floorY + 0.5 : (ceilY || 10) - p0.size - 0.5);
-      p0.lastY = p0.y;
-      resetColorsToX(targetX);
+      let safeX = targetX;
+      const minScanX = Math.max(0, targetX - 14);
+      for (let cx = targetX; cx >= minScanX; cx -= 1) {
+        if (isPositionSafeForCheckpoint(cx, landY, p0.size)) {
+          safeX = cx;
+          break;
+        }
+      }
+      p0.x = safeX;
+      p0.y = landY;
+      p0.lastY = landY;
+      resetColorsToX(safeX);
       state.pct = (p0.x / level.endX) * 100;
       saveCheckpoint();
     }
 
     reset(false);
     return {
-      state, step, stepSub, reset, saveCheckpoint, popCheckpoint, continueFromLife, warpToPct, resolveMovingPos, noclipAccuracy, BOUNDED_MODES
+      state, step, stepSub, reset, saveCheckpoint, popCheckpoint, continueFromLife, warpToPct, resolveMovingPos, isPositionSafeForCheckpoint, noclipAccuracy, BOUNDED_MODES
     };
   }
 

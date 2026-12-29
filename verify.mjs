@@ -172,6 +172,41 @@ function testMechanics() {
   nc.stepSub(GDCore.PHYS.FIXED_DT, false, false);
   check('noclip:oobClamp', nc.state.status === 'playing' && nc.state.players[0].y >= nc.state.floorY, `y=${nc.state.players[0].y}`);
 
+  // Test Practice trapped-checkpoint auto-escape, safeOnly auto-checkpoint, safe warpToPct & 50% Kid Mode
+  const trapLvl = {
+    id: 0, name: 'trap_test', endX: 50, startMode: 'cube', startSpeed: 1,
+    objects: [{ t: 'spike', x: 8, y: 0 }, { t: 'spike', x: 20, y: 0 }]
+  };
+  const trap = GDPhysics.createEngine(trapLvl, { practiceMode: true });
+  check('cp:safeRunway', trap.saveCheckpoint({ safeOnly: true }) === true, 'should allow safe runway checkpoint');
+  trap.reset(false);
+  trap.state.players[0].x = 6.5;
+  trap.state.players[0].y = 0;
+  trap.state.players[0].grounded = true;
+  check('cp:unsafeBlocked', trap.saveCheckpoint({ safeOnly: true }) === false, 'safeOnly should block checkpoint before spike');
+  // Force a manual trapped checkpoint at x=6.8 right before spike at x=8
+  trap.state.players[0].x = 6.8;
+  check('cp:manualSaved', trap.saveCheckpoint() === true && trap.state.checkpoints.length === 1, 'manual save failed');
+  trap.reset(true);
+  for (let i = 0; i < 120 && trap.state.status === 'playing'; i++) trap.stepSub(GDCore.PHYS.FIXED_DT, false, false);
+  const firstDead = trap.state.status === 'dead' && trap.state.checkpoints.length === 1 && trap.state.cpRapidDeaths === 1;
+  trap.reset(true);
+  for (let i = 0; i < 120 && trap.state.status === 'playing'; i++) trap.stepSub(GDCore.PHYS.FIXED_DT, false, false);
+  const autoPopped = trap.state.events.some(ev => ev.type === 'cp_autopop');
+  check('cp:autoEscape', firstDead && trap.state.checkpoints.length === 0 && autoPopped,
+    `firstDead=${firstDead} cps=${trap.state.checkpoints.length} autoPopped=${autoPopped}`);
+
+  // Test obstacle-aware warpToPct (target spike at x=20 -> pct=40)
+  trap.warpToPct(40);
+  const warpX = trap.state.players[0].x;
+  for (let i = 0; i < Math.round(0.3 * 240) && trap.state.status === 'playing'; i++) trap.stepSub(GDCore.PHYS.FIXED_DT, false, false);
+  check('cp:safeWarp', warpX < 19 && trap.state.status === 'playing', `warpX=${warpX.toFixed(1)} status=${trap.state.status}`);
+
+  // Test 50% Kid Mode speed on Level 1 demo
+  const kidEng = GDPhysics.createEngine(sm, { demoMode: true });
+  for (let i = 0; i < 300; i++) kidEng.step((1 / 60) * 0.5, smCtrl(kidEng.state));
+  check('speed:kid50', kidEng.state.status === 'playing' && kidEng.state.players[0].x > 20, `status=${kidEng.state.status} x=${kidEng.state.players[0].x.toFixed(1)}`);
+
   // Test Shareable Level URL Codec round-trip & invalid payload rejection
   const sampleLvl = {
     name: 'Demo Share ★',

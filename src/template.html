@@ -160,6 +160,15 @@
               <button class="seg-btn seg-sm" data-guide="all" type="button">All</button>
             </div>
           </div>
+          <div class="qa-item">
+            <span>Speed</span>
+            <div class="seg-group" role="group" aria-label="Game Speed">
+              <button class="seg-btn seg-sm" data-slow="0.5" type="button" title="50% — Kid Mode (Half Speed)">50%</button>
+              <button class="seg-btn seg-sm" data-slow="0.65" type="button" title="65% — Slow">65%</button>
+              <button class="seg-btn seg-sm" data-slow="0.8" type="button" title="80% — Chill">80%</button>
+              <button class="seg-btn seg-sm active" data-slow="1" type="button" title="100% — Full Speed">100%</button>
+            </div>
+          </div>
           <label class="gd-switch" title="Turn off jump camera bounce &amp; screen shake (C)">
             <input id="sel-camlock" type="checkbox" />
             <span class="gd-switch-track"></span>
@@ -254,14 +263,6 @@
       </div>
       <div class="prog-track"><div id="pause-prog-fill" class="prog-fill-normal" style="width:0%"></div></div>
       <div id="pause-practice-tools" style="display:none;flex-direction:column;gap:8px;border-top:1.5px solid rgba(46,230,255,0.28);padding-top:8px;margin-top:2px">
-        <div class="slowmo-row">
-          <span>Practice Speed:</span>
-          <div class="seg-group" role="group" aria-label="Practice Speed">
-            <button class="seg-btn seg-sm active" data-slow="1" type="button">100%</button>
-            <button class="seg-btn seg-sm" data-slow="0.85" type="button">85%</button>
-            <button class="seg-btn seg-sm" data-slow="0.7" type="button">70%</button>
-          </div>
-        </div>
         <div class="jump-slider-row">
           <span>Jump to:</span>
           <input id="pause-jump-slider" type="range" min="0" max="98" value="0" />
@@ -299,6 +300,18 @@
             <button class="seg-btn seg-sm active" data-guide="off" type="button">Off</button>
             <button class="seg-btn seg-sm" data-guide="hard" type="button">Hard</button>
             <button class="seg-btn seg-sm" data-guide="all" type="button">All</button>
+          </div>
+        </div>
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="setting-title">Game Speed</span>
+            <span class="setting-desc">50% Kid Mode &middot; all modes (hotkey: S)</span>
+          </div>
+          <div class="seg-group" role="group" aria-label="Game Speed">
+            <button class="seg-btn seg-sm" data-slow="0.5" type="button">50%</button>
+            <button class="seg-btn seg-sm" data-slow="0.65" type="button">65%</button>
+            <button class="seg-btn seg-sm" data-slow="0.8" type="button">80%</button>
+            <button class="seg-btn seg-sm active" data-slow="1" type="button">100%</button>
           </div>
         </div>
         <div class="setting-row">
@@ -434,13 +447,14 @@
         </div>
         <div class="setting-row">
           <div class="setting-info">
-            <span class="setting-title">Practice Speed</span>
-            <span class="setting-desc">Slow down gameplay in Practice Mode to learn tricky timing.</span>
+            <span class="setting-title">Game Speed (Kid / Slow Mode)</span>
+            <span class="setting-desc">Slow down gameplay in Normal, 3-Lives, Practice, and Demo (50% = Kid Mode; hotkey: S).</span>
           </div>
-          <div class="seg-group" role="group" aria-label="Practice Speed">
+          <div class="seg-group" role="group" aria-label="Game Speed">
+            <button class="seg-btn seg-sm" data-slow="0.5" type="button">50% Kid</button>
+            <button class="seg-btn seg-sm" data-slow="0.65" type="button">65%</button>
+            <button class="seg-btn seg-sm" data-slow="0.8" type="button">80%</button>
             <button class="seg-btn seg-sm active" data-slow="1" type="button">100%</button>
-            <button class="seg-btn seg-sm" data-slow="0.85" type="button">85%</button>
-            <button class="seg-btn seg-sm" data-slow="0.7" type="button">70%</button>
           </div>
         </div>
         <div class="setting-row">
@@ -581,9 +595,10 @@
         <div class="ctrl-row"><span class="kbd">ENTER</span><span>Start Selected Level</span></div>
         <div class="ctrl-row"><span class="kbd">P / ESC</span><span>Pause / Resume / Close</span></div>
         <div class="ctrl-row"><span class="kbd">T</span><span>Cycle Jump Guide (Off / Hard / All)</span></div>
+        <div class="ctrl-row"><span class="kbd">S</span><span>Cycle Game Speed (100% / 80% / 65% / 50%)</span></div>
         <div class="ctrl-row"><span class="kbd">C</span><span>Toggle Steady Camera</span></div>
         <div class="ctrl-row"><span class="kbd">R</span><span>Instant Level Restart</span></div>
-        <div class="ctrl-row"><span class="kbd">Z / &darr;</span><span>Place Practice Checkpoint</span></div>
+        <div class="ctrl-row"><span class="kbd">Z</span><span>Place Practice Checkpoint</span></div>
         <div class="ctrl-row"><span class="kbd">X / BKSP</span><span>Remove Last Checkpoint</span></div>
         <div class="ctrl-row"><span class="kbd">M</span><span>Mute / Unmute Sound</span></div>
       </div>

@@ -36,9 +36,10 @@ Pick your mode right on the Level Select card (or switch anytime from Pause):
 ## Helpful Assists (Toggle Anytime in Pause or Settings)
 
 - **Jump Training Guide (`T`)** — Choose `Off`, `Hard`, or `All` to show shrinking jump rings, hold bars, and flight paths on screen (`2,087` cues across the 22 levels).
+- **Game Speed / Kid Mode (`S`)** — Play **any** mode (Normal, 3 Lives, Practice, or Demo) at `50%` (Kid Mode — half speed), `65%`, `80%`, or `100%` speed. Change it on Level Select, in Pause, or with `S`.
 - **Steady Camera (`C`)** — Locks vertical camera bounce during jumps and turns off crash shake for a calmer screen.
 - **Noclip (No-Fail)** — Pass right through spikes and obstacles while tracking your hit count and accuracy `%` (won't award Normal Stars or Coins so legit runs stay fair).
-- **Slow-Motion & Warp Slider** — Practice tough parts at `85%` or `70%` speed and jump straight to any percentage.
+- **Smart Practice Checkpoints** — Auto-checkpoints avoid placing traps right before spikes/walls, and if a manual checkpoint gets trapped (2 rapid crashes), it is automatically removed so you never get stuck in a loop.
 - **Decimal `%` & Hitboxes** — Turn on `0.1%` progress precision (e.g., `42.7%`) and outline exact player/spike hitboxes.
 - **Low-Detail Mode** — Cuts glow, particles, and pixel density so it runs smoothly on older laptops and phones.
 
@@ -52,10 +53,11 @@ Pick your mode right on the Level Select card (or switch anytime from Pause):
 | Browse levels | `←` / `→` | Swipe card left/right or tap dots |
 | Pick Play Mode (Level Select) | `1`–`4`, then `Enter` | Tap mode button, then **PLAY** |
 | Pause / Resume / Close | `P` / `Esc` | Tap **⏸** button |
+| Cycle Game Speed (`100% / 80% / 65% / 50%`) | `S` | Level Select, Pause, or Settings |
 | Cycle Jump Guide (`Off / Hard / All`) | `T` | Pause or Settings |
 | Toggle Steady Camera | `C` | Pause or Settings |
 | Instant Restart | `R` | Pause menu |
-| Place / Remove Practice Checkpoint | `Z` (or `↓`) / `X` (or `Backspace`) | **SET** / **DEL** buttons |
+| Place / Remove Practice Checkpoint | `Z` / `X` (or `Backspace`) | **SET** / **DEL** buttons |
 | Mute / Unmute Sound Effects | `M` | Pause or Settings |
 
 ---

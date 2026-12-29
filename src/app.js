@@ -78,7 +78,7 @@
   const MODE_INFO = {
     normal:    { desc: 'Classic 1-hit run — earn Stars & Secret Coins.', btnText: '▶ PLAY LEVEL', btnCls: 'gd-btn-green' },
     threeLife: { desc: '3 hearts per run — continue close to where you crashed (still earns Stars & Coins).', btnText: '♥ PLAY · 3 LIVES', btnCls: 'gd-btn-red' },
-    practice:  { desc: 'Drop checkpoints [Z], slow down speed, and jump to any % to learn tough parts.', btnText: '♦ START PRACTICE', btnCls: 'gd-btn-cyan' },
+    practice:  { desc: 'Drop checkpoints [Z] and jump to any % to learn tough parts (auto-escapes trapped checkpoints).', btnText: '♦ START PRACTICE', btnCls: 'gd-btn-cyan' },
     demo:      { desc: 'Hands-free auto-play — watch a full 100% run to see the path.', btnText: '▶ WATCH DEMO', btnCls: 'gd-btn-gold' }
   };
 
@@ -113,10 +113,25 @@
 
   function setSlowMo(val) {
     const n = parseFloat(val);
-    Store.data.settings.slowMo = (!isNaN(n) && n > 0.3 && n <= 1.0) ? n : 1.0;
+    Store.data.settings.slowMo = (!isNaN(n) && n >= 0.45 && n <= 1.0) ? n : 1.0;
     Store.save();
     syncOptionCheckboxes();
-    if (screen === 'playing') showToast(`SPEED ${Math.round(Store.data.settings.slowMo * 100)}%`);
+    if (screen === 'playing') {
+      const pct = Math.round(Store.data.settings.slowMo * 100);
+      showToast(pct <= 52 ? 'SPEED: 50% (KID MODE)' : `SPEED: ${pct}%`);
+    }
+  }
+
+  function cycleSlowMo() {
+    const order = [1.0, 0.8, 0.65, 0.5];
+    const cur = parseFloat(Store.data.settings.slowMo || 1);
+    let idx = 0;
+    let bestDiff = 99;
+    order.forEach((v, i) => {
+      const d = Math.abs(v - cur);
+      if (d < bestDiff) { bestDiff = d; idx = i; }
+    });
+    setSlowMo(order[(idx + 1) % order.length]);
   }
 
   function toggleLockCamera() {
@@ -436,9 +451,8 @@
     if (st.demoMode) {
       flagKey = 'demo'; flagCls = 'hud-pill demo'; flagTxt = 'DEMO AUTO-PLAY';
     } else if (st.practiceMode) {
-      const spdPct = Math.round((Store.data.settings.slowMo || 1) * 100);
-      flagKey = `p_${spdPct}`; flagCls = 'hud-pill practice';
-      flagTxt = spdPct === 100 ? 'PRACTICE' : `PRACTICE · ${spdPct}% SPD`;
+      flagKey = 'practice'; flagCls = 'hud-pill practice';
+      flagTxt = 'PRACTICE';
     } else if (st.threeLifeMode) {
       flagKey = '3life'; flagCls = 'hud-pill lives'; flagTxt = '3 LIVES';
     }
@@ -471,6 +485,11 @@
     }
 
     const assists = [];
+    const curSpd = parseFloat(Store.data.settings.slowMo || 1);
+    if (curSpd < 0.99) {
+      const spdPct = Math.round(curSpd * 100);
+      assists.push(spdPct <= 52 ? '50% KID SPD [S]' : `${spdPct}% SPD [S]`);
+    }
     const tVal = Store.data.settings.trainingLayer || 'off';
     if (tVal !== 'off') assists.push(`GUIDE: ${tVal.toUpperCase()} [T]`);
     if (Store.data.settings.lockCamera) assists.push('STEADY CAM [C]');
@@ -568,8 +587,7 @@
     paused = !paused;
     if (paused) {
       recordProgress(false);
-      inputHeld = false;
-      keysDown.clear();
+      clearAllInputs();
       openModal('modal-pause');
     } else {
       closeAllModals();
@@ -583,8 +601,7 @@
     paused = false;
     closeAllModals();
     blurActiveControl();
-    inputHeld = false;
-    keysDown.clear();
+    clearAllInputs();
     engine.state.attempt++;
     if (!isCustomTest && !engine.state.demoMode) {
       const saved = Store.getLevel(curLevelMeta.id);
@@ -625,6 +642,8 @@
       : isPractice
         ? 'Great warm-up! Try beating it in Normal or 3-Life Mode for Stars!'
         : `⭐ +${curLevelMeta.stars || 0} Stars  ·  ◆ +${curLevelMeta.orbs || 50} Orbs`;
+    const spdPct = Math.round((Store.data.settings.slowMo || 1) * 100);
+    if (spdPct < 100) rew += `  ·  ${spdPct}% Speed`;
     if (achs.length) rew += `  ·  🏆 ${achs[0].name}!`;
     $('victory-rewards').textContent = rew;
     $('btn-vic-next').style.display = (!isCustomTest && selectedIdx < 21) ? 'inline-flex' : 'none';
@@ -791,10 +810,23 @@
       btn.classList.toggle('guide-on', isAct && v !== 'off');
     });
 
-    document.querySelectorAll('[data-slow]').forEach(btn => {
+    const slowBtns = document.querySelectorAll('[data-slow]');
+    let matchedSlow = false;
+    slowBtns.forEach(btn => {
       const v = parseFloat(btn.getAttribute('data-slow')) || 1;
-      btn.classList.toggle('active', Math.abs(v - slowVal) < 0.02);
+      const isAct = Math.abs(v - slowVal) < 0.06;
+      if (isAct) matchedSlow = true;
+      btn.classList.toggle('active', isAct);
+      btn.classList.toggle('guide-on', isAct && v < 0.99);
     });
+    if (!matchedSlow) {
+      slowBtns.forEach(btn => {
+        const v = parseFloat(btn.getAttribute('data-slow')) || 1;
+        const isAct = v === 1;
+        btn.classList.toggle('active', isAct);
+        btn.classList.remove('guide-on');
+      });
+    }
 
     const sumEl = $('save-tab-summary');
     if (sumEl) {
@@ -1040,6 +1072,10 @@
       cycleTrainingLayer();
       return;
     }
+    if (code === 'KeyS' && (screen === 'select' || screen === 'playing') && (!anyModalOpen() || getActiveModalId() === 'modal-pause')) {
+      cycleSlowMo();
+      return;
+    }
     if (code === 'KeyC' && (screen === 'select' || screen === 'playing') && (!anyModalOpen() || getActiveModalId() === 'modal-pause')) {
       toggleLockCamera();
       return;
@@ -1104,12 +1140,16 @@
         return;
       }
       if (engine && engine.state.practiceMode && !engine.state.demoMode) {
-        if (code === 'KeyZ' || code === 'ArrowDown' || e.key === 'ArrowDown') {
+        if (code === 'KeyZ') {
           if (engine.saveCheckpoint()) { Audio.play('cp'); updateHud(); }
           return;
         }
         if (code === 'KeyX' || code === 'Backspace') {
-          if (engine.popCheckpoint()) updateHud();
+          if (engine.popCheckpoint()) {
+            showToast('CHECKPOINT REMOVED');
+            updateHud();
+            if (engine.state.status === 'dead') restartRun(false);
+          }
           return;
         }
       }
@@ -1265,7 +1305,11 @@
   $('btn-cp-del').addEventListener('pointerdown', e => e.stopPropagation());
   $('btn-cp-del').addEventListener('click', e => {
     e.stopPropagation();
-    if (engine && engine.popCheckpoint()) updateHud();
+    if (engine && engine.popCheckpoint()) {
+      showToast('CHECKPOINT REMOVED');
+      updateHud();
+      if (engine.state.status === 'dead') restartRun(false);
+    }
   });
   $('btn-touch-jump').addEventListener('pointerdown', e => {
     e.preventDefault();
@@ -1595,7 +1639,8 @@
       let frameHeld = inputHeld;
       if (!paused) {
         if (st.status === 'playing') {
-          const dt = rawDt * (st.practiceMode && !st.demoMode ? (Store.data.settings.slowMo || 1) : 1);
+          const gameSpeed = Store.data.settings.slowMo || 1;
+          const dt = rawDt * gameSpeed;
           if (st.demoMode && demoCtrl) frameHeld = demoCtrl(st);
           engine.step(dt, frameHeld);
 
@@ -1613,6 +1658,10 @@
               else if (ev.type === 'break') Audio.play('break');
               else if (ev.type === 'coin') Audio.play('coin');
               else if (ev.type === 'cp') Audio.play('cp');
+              else if (ev.type === 'cp_autopop') {
+                showToast('BAD CHECKPOINT REMOVED!');
+                updateHud();
+              }
               else if (ev.type === 'crash') {
                 Audio.play('crash');
                 recordProgress(false);
@@ -1628,12 +1677,15 @@
           // Optional BPM Synth Beat
           Audio.tickBeat(st.levelTime, curLevelMeta.bpm || 130, curLevelMeta.id || 1);
 
-          // Auto-checkpoint in Practice mode
+          // Safe auto-checkpoint in Practice mode
           if (st.practiceMode && !st.demoMode && Store.data.settings.autoCheckpoints) {
             st.autoCheckpointTimer += dt;
-            if (st.autoCheckpointTimer >= 3.2 && st.players[0].grounded) {
-              st.autoCheckpointTimer = 0;
-              engine.saveCheckpoint();
+            if (st.autoCheckpointTimer >= 3.2 && (st.players[0].grounded || PH.BOUNDED_MODES[st.players[0].mode])) {
+              if (engine.saveCheckpoint({ safeOnly: true })) {
+                st.autoCheckpointTimer = 0;
+              } else {
+                st.autoCheckpointTimer = 2.95;
+              }
             }
           }
 

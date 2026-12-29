@@ -1199,18 +1199,34 @@
   /* Pause Modal */
   .pause-card {
     width: min(560px, 94vw);
-    padding: 14px 20px;
-    gap: 10px;
+    padding: 12px 18px;
+    gap: 8px;
     text-align: center;
+  }
+  .pause-card .modal-header {
+    padding-bottom: 7px;
+  }
+  .pause-card .settings-list {
+    gap: 5px;
+  }
+  .pause-card .setting-row {
+    padding: 6px 11px;
+    border-radius: 11px;
+  }
+  .pause-card .setting-title {
+    font-size: 13px;
+  }
+  .pause-card .setting-desc {
+    font-size: 11px;
   }
   .pause-prog-box {
     background: rgba(0,0,0,0.45);
     border: 2px solid rgba(255,255,255,0.18);
     border-radius: 14px;
-    padding: 9px 13px;
+    padding: 8px 12px;
     display: flex;
     flex-direction: column;
-    gap: 7px;
+    gap: 6px;
   }
   .pause-grid {
     display: grid;
