@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pulse-dash-v1';
+const CACHE_NAME = 'pulse-dash-v1.1.0';
 const PRECACHE_ASSETS = [
   './',
   './index.html',

@@ -1,6 +1,6 @@
 {
   "name": "pulse-dash",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Open-source, zero-dependency rhythm-action platformer with 22 full-length levels, 8 modes, Jump Training Guide, Steady Camera, 3-Life & Noclip modes, Level Editor with shareable links, and offline PWA support.",
   "type": "module",
   "license": "MIT",
