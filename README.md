@@ -14,7 +14,7 @@ A free, ad-free rhythm-action jumping game you can play right in your browser on
 
 - **22 full-length levels** (`82s–99s` each), from **Easy** to **Demon**, with 3 Secret Coins in every level and all 22 unlocked right away.
 - **8 vehicle modes** that switch mid-level: **Cube** (tap to jump), **Ship** (hold to fly), **Ball** (tap to flip gravity), **UFO** (mid-air hops), **Wave** (diagonal zigzag), **Robot** (hold for higher jumps), **Spider** (instant floor/ceiling teleport), and **Swing** (toggle vertical thrust).
-- **Built-in learning assists** so beginners and kids can beat tough sections without getting frustrated.
+- **Built-in learning assists** so anyone can master tough sections without getting frustrated.
 - **Icon Kit & Level Editor** with 8-mode icon customization, 20 colors, glow & trails, and 1-click shareable level links.
 - **Works offline & saves automatically** in your browser — on phones you can even add it to your home screen like an app.
 
@@ -28,7 +28,7 @@ Pick your mode right on the Level Select card (or switch anytime from Pause):
 | --- | --- |
 | **Normal** | Classic 1-hit run. Earn **Stars**, **Mana Orbs**, and **Secret Coins**. |
 | **♥ 3 Lives** | Start with 3 hearts — crash and continue just before the danger spot (still earns Stars & Coins!). |
-| **♦ Practice** | Drop checkpoints (`Z` / `X`), slow down speed (`100%` / `85%` / `70%`), and jump to any `%` to master tricky parts. |
+| **♦ Practice** | Drop smart checkpoints (`Z` / `X`) and jump to any `%` to master tricky parts. |
 | **▶ Demo** | Hands-free auto-play that runs `0% → 100%` so you can watch the path first. |
 
 ---
@@ -36,7 +36,7 @@ Pick your mode right on the Level Select card (or switch anytime from Pause):
 ## Helpful Assists (Toggle Anytime in Pause or Settings)
 
 - **Jump Training Guide (`T`)** — Choose `Off`, `Hard`, or `All` to show shrinking jump rings, hold bars, and flight paths on screen (`2,087` cues across the 22 levels).
-- **Game Speed / Kid Mode (`S`)** — Play **any** mode (Normal, 3 Lives, Practice, or Demo) at `50%` (Kid Mode — half speed), `65%`, `80%`, or `100%` speed. Change it on Level Select, in Pause, or with `S`.
+- **Speed Adjust (`S`)** — Play **any** mode (Normal, 3 Lives, Practice, or Demo) at `50%`, `65%`, `80%`, or `100%` speed. Change it on Level Select, in Pause, or with `S`.
 - **Steady Camera (`C`)** — Locks vertical camera bounce during jumps and turns off crash shake for a calmer screen.
 - **Noclip (No-Fail)** — Pass right through spikes and obstacles while tracking your hit count and accuracy `%` (won't award Normal Stars or Coins so legit runs stay fair).
 - **Smart Practice Checkpoints** — Auto-checkpoints avoid placing traps right before spikes/walls, and if a manual checkpoint gets trapped (2 rapid crashes), it is automatically removed so you never get stuck in a loop.
@@ -53,7 +53,7 @@ Pick your mode right on the Level Select card (or switch anytime from Pause):
 | Browse levels | `←` / `→` | Swipe card left/right or tap dots |
 | Pick Play Mode (Level Select) | `1`–`4`, then `Enter` | Tap mode button, then **PLAY** |
 | Pause / Resume / Close | `P` / `Esc` | Tap **⏸** button |
-| Cycle Game Speed (`100% / 80% / 65% / 50%`) | `S` | Level Select, Pause, or Settings |
+| Cycle Speed Adjust (`100% / 80% / 65% / 50%`) | `S` | Level Select, Pause, or Settings |
 | Cycle Jump Guide (`Off / Hard / All`) | `T` | Pause or Settings |
 | Toggle Steady Camera | `C` | Pause or Settings |
 | Instant Restart | `R` | Pause menu |

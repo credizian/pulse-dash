@@ -172,7 +172,7 @@ function testMechanics() {
   nc.stepSub(GDCore.PHYS.FIXED_DT, false, false);
   check('noclip:oobClamp', nc.state.status === 'playing' && nc.state.players[0].y >= nc.state.floorY, `y=${nc.state.players[0].y}`);
 
-  // Test Practice trapped-checkpoint auto-escape, safeOnly auto-checkpoint, safe warpToPct & 50% Kid Mode
+  // Test Practice trapped-checkpoint auto-escape, safeOnly auto-checkpoint, safe warpToPct & 50% Speed Adjust
   const trapLvl = {
     id: 0, name: 'trap_test', endX: 50, startMode: 'cube', startSpeed: 1,
     objects: [{ t: 'spike', x: 8, y: 0 }, { t: 'spike', x: 20, y: 0 }]
@@ -202,10 +202,10 @@ function testMechanics() {
   for (let i = 0; i < Math.round(0.3 * 240) && trap.state.status === 'playing'; i++) trap.stepSub(GDCore.PHYS.FIXED_DT, false, false);
   check('cp:safeWarp', warpX < 19 && trap.state.status === 'playing', `warpX=${warpX.toFixed(1)} status=${trap.state.status}`);
 
-  // Test 50% Kid Mode speed on Level 1 demo
-  const kidEng = GDPhysics.createEngine(sm, { demoMode: true });
-  for (let i = 0; i < 300; i++) kidEng.step((1 / 60) * 0.5, smCtrl(kidEng.state));
-  check('speed:kid50', kidEng.state.status === 'playing' && kidEng.state.players[0].x > 20, `status=${kidEng.state.status} x=${kidEng.state.players[0].x.toFixed(1)}`);
+  // Test 50% speed adjust on Level 1 demo
+  const slowEng = GDPhysics.createEngine(sm, { demoMode: true });
+  for (let i = 0; i < 300; i++) slowEng.step((1 / 60) * 0.5, smCtrl(slowEng.state));
+  check('speed:slow50', slowEng.state.status === 'playing' && slowEng.state.players[0].x > 20, `status=${slowEng.state.status} x=${slowEng.state.players[0].x.toFixed(1)}`);
 
   // Test Shareable Level URL Codec round-trip & invalid payload rejection
   const sampleLvl = {

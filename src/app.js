@@ -118,7 +118,7 @@
     syncOptionCheckboxes();
     if (screen === 'playing') {
       const pct = Math.round(Store.data.settings.slowMo * 100);
-      showToast(pct <= 52 ? 'SPEED: 50% (KID MODE)' : `SPEED: ${pct}%`);
+      showToast(`SPEED: ${pct}%`);
     }
   }
 
@@ -488,7 +488,7 @@
     const curSpd = parseFloat(Store.data.settings.slowMo || 1);
     if (curSpd < 0.99) {
       const spdPct = Math.round(curSpd * 100);
-      assists.push(spdPct <= 52 ? '50% KID SPD [S]' : `${spdPct}% SPD [S]`);
+      assists.push(`${spdPct}% SPD [S]`);
     }
     const tVal = Store.data.settings.trainingLayer || 'off';
     if (tVal !== 'off') assists.push(`GUIDE: ${tVal.toUpperCase()} [T]`);
